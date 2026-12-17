@@ -26,7 +26,10 @@ jobs:
 
   e2e:
     needs: build
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: that label moved to Ubuntu 26.04, and the
+    # Playwright this repo pins cannot install Chromium there. Go back to
+    # ubuntu-latest once @playwright/test is upgraded to a release that can.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
