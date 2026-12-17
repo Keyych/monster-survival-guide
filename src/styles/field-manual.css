@@ -870,6 +870,12 @@ strong {
   letter-spacing: 0.1em;
 }
 
+/* The Terms link beside the copyright line reads as part of the sign-off, in
+   its ink, not as a browser-blue link. */
+.sig-right a {
+  color: inherit;
+}
+
 .status-badge {
   color: var(--warn, var(--ink));
 }

@@ -18,7 +18,6 @@ Production: [monster-survival-guide.pages.dev](https://monster-survival-guide.pa
 - **Satori + @resvg/resvg-js** — per-entry social cards generated at build time
 - **d3-geo + topojson-client + world-atlas** — equirectangular world maps with per-monster pins
 - **@fontsource/...** — self-hosted Rajdhani / Sorts Mill Goudy / Anonymous Pro
-- **Decap CMS** — optional GUI editor at `/admin/`
 
 ## Project layout
 
@@ -79,9 +78,6 @@ migrations/
 └── 0001_init.sql               # D1 schema for the comments table
 
 public/
-├── admin/                      # Decap CMS GUI editor
-│   ├── index.html
-│   └── config.yml
 └── robots.txt                  # Sitemap reference for crawlers
 
 tests/
@@ -183,7 +179,7 @@ number={frontmatter.number} pocketHref="/pocket/<slug>/" />` inside the existing
   contents note in the page flow on desktop and mobile. The Six Rules section receives the stable `#six-rules`
   anchor. Keep headings unique and use double quotes around `heading` values.
 
-The optional Decap editor includes these fields. `tests/reading.spec.ts` checks
+`tests/reading.spec.ts` checks
 contents links, search/filter behavior, mobile navigation, matching print rules,
 and single-page A5 output for all eight published entries. `tests/drafts.spec.ts`
 covers all twenty draft entries, search, source placeholders, pocket guides, and
@@ -192,7 +188,15 @@ layout at `/drafts/<slug>/pocket/`; link there while `status` is `draft`, switch
 to `/pocket/<slug>/` on publication. Keep unfinished prose and rules marked TODO,
 and use the `draft` encounter verdict until sources are checked.
 
-To **draft** an entry: set `status: 'draft'`. To **schedule** publication: set `status: 'published'` plus a future `publishDate:`. Both cases keep the entry out of public listings. Draft previews remain available under `/drafts/`, with `noindex`, no canonical URL, and no inclusion in sitemap or RSS. These are preview URLs, not access-controlled pages.
+To **draft** an entry: set `status: 'draft'`. To **schedule** publication: set `status: 'published'` plus a future `publishDate:`. Both cases keep the entry out of public listings. Draft previews live under `/drafts/`, with `noindex`, no canonical URL, and no inclusion in sitemap or RSS.
+
+**Drafts are not deployed.** `/drafts/` is visible in `npm run dev` and is removed from the output of `npm run build` (the `withholdDrafts` integration in `astro.config.mjs`), so the live site and Cloudflare preview deploys do not carry unpublished entries. They were public until 2026-12-17 — hidden from search but open to anyone with the address. To build them on purpose, as CI does for `tests/drafts.spec.ts`, set `PUBLISH_DRAFTS=1`:
+
+```sh
+PUBLISH_DRAFTS=1 npm run build && npm run test:e2e
+```
+
+Without the variable, the draft tests skip themselves.
 
 ## Adding a glossary term
 
@@ -271,13 +275,17 @@ npx wrangler d1 execute monster-survival-guide-comments --remote \
 - **Length validation** — 1–80 chars for author, 1–5000 for body
 - **No raw IPs stored** — only hashed for rate limiting
 
-## Decap CMS at `/admin/`
+## Rights
 
-`public/admin/` ships a Decap CMS bundle that lets non-engineers edit MDX
-entries through a GUI. By default it expects Netlify Identity / git-gateway;
-swap to a GitHub OAuth proxy for Cloudflare Pages, or flip `local_backend: true`
-in `public/admin/config.yml` and run `npx decap-server` next to `npm run dev`
-for offline authoring.
+The guide is not open source: see [LICENSE](LICENSE). The site's own terms are
+the `/terms/` page (`src/pages/terms.astro`), linked from every page's sign-off
+beside the copyright line.
+
+The Decap CMS editor that used to ship at `/admin/` was removed on 2026-12-17.
+It was public, it published the full content schema in `config.yml`, and its
+git-gateway login never worked on Cloudflare Pages. Entries are edited as MDX.
+The comment moderation page at `/admin/comments` is a separate Pages Function
+and is unaffected.
 
 ## CI
 
@@ -361,7 +369,7 @@ roughly the order they shipped:
 
 ### Authoring tooling
 
-- **Decap CMS at `/admin/`** with the monsters + glossary collection schemas mapped to GUI form fields. Configured with the Netlify Identity widget for git-gateway auth + a boot-loading fallback so the page never appears blank.
+- ~~Decap CMS at `/admin/`~~ — removed 2026-12-17; see _Rights_ above.
 
 ### Quality
 
@@ -439,7 +447,7 @@ When picking a comment system, four other paths were considered and dropped:
 
 - **What was tried first.** The Decap CMS `config.yml` defaults to `backend: git-gateway` (Netlify Identity).
 - **Why it was partially rejected.** The site is hosted on Cloudflare Pages, not Netlify — git-gateway works there only with a separate Identity provider, and that's extra ops work.
-- **Current state.** `config.yml` ships with both backends documented (git-gateway + github), and a one-line toggle (`local_backend: true`) for offline authoring via `npx decap-server`. A proper Cloudflare-native auth proxy for Decap is a future task if/when non-engineer authoring becomes important.
+- **Current state.** Removed on 2026-12-17 (see _Rights_). The editor never had a working login on Cloudflare Pages, and leaving it at `/admin/` published the content schema for no benefit. If non-engineer authoring becomes important, it comes back behind a real Cloudflare-native auth proxy rather than as an open page.
 
 ### Hamilton County, Florida (Slenderman)
 
