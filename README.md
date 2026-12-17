@@ -267,6 +267,7 @@ npx wrangler d1 execute monster-survival-guide-comments --remote \
 
 - **Slug allowlist** — POSTs to unknown post slugs return 400
 - **Per-IP rate limit** — 5 comments per 5 minutes; IPs are SHA-256 hashed before storage
+- **Moderation login limit** — `/admin/comments` refuses further sign-ins from an address after 5 wrong passwords in 15 minutes (counted in an `admin_logins` table the function creates itself), and its session cookie carries a signed 12-hour expiry
 - **Honeypot field** — bot submissions absorbed silently
 - **Length validation** — 1–80 chars for author, 1–5000 for body
 - **No raw IPs stored** — only hashed for rate limiting

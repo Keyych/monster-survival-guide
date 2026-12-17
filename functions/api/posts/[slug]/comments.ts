@@ -178,10 +178,10 @@ export const onRequestPost: PagesFunction<Env> = async ({ params, env, request }
     return json({ ok: true, spam: true });
   }
 
-  const ip =
-    request.headers.get('cf-connecting-ip') ??
-    request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ??
-    '0.0.0.0';
+  // Only Cloudflare's own header. X-Forwarded-For is whatever the client chose
+  // to send, so falling back to it let a caller pick the address the rate
+  // limit counted against.
+  const ip = request.headers.get('cf-connecting-ip') ?? '0.0.0.0';
 
   // Bot check (no-op unless TURNSTILE_SECRET is configured).
   if (!(await verifyTurnstile(payload.turnstileToken, env, ip))) {
