@@ -73,14 +73,17 @@ export const newsletter: NewsletterConfig | null = null;
  * leave a value as `null` (or empty) to hide that icon entirely.
  * No more `href="#"` placeholder links.
  */
-export const social: Record<'youtube' | 'facebook' | 'instagram' | 'x' | 'tiktok', string | null> =
-  {
-    youtube: null,
-    facebook: null,
-    instagram: null,
-    x: 'https://x.com/stallbaumer_',
-    tiktok: 'https://www.tiktok.com/@mikinkey',
-  };
+export const social: Record<
+  'youtube' | 'facebook' | 'instagram' | 'threads' | 'x' | 'tiktok',
+  string | null
+> = {
+  youtube: 'https://www.youtube.com/@MonsterSurvivalGuide',
+  facebook: 'https://www.facebook.com/profile.php?id=61597769637401',
+  instagram: 'https://www.instagram.com/monstersurvivalguide',
+  threads: 'https://www.threads.com/@monstersurvivalguide',
+  x: 'https://x.com/stallbaumer_',
+  tiktok: 'https://www.tiktok.com/@mikinkey',
+};
 
 /**
  * Optional teaser shown at the bottom of the entries menu.
