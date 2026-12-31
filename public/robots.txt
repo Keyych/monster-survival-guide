@@ -2,4 +2,4 @@ User-agent: *
 Allow: /
 Disallow: /drafts/
 
-Sitemap: https://monster-survival-guide.pages.dev/sitemap-index.xml
+Sitemap: https://monster-survival-guide.com/sitemap-index.xml

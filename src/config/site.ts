@@ -12,9 +12,8 @@ export const site = {
     'A field manual for the things that should not exist — researched, verified where possible, and written so you have the information before you need it.',
   /**
    * Public production URL. Used by canonical, og:url, sitemap.
-   * Replace once the site has a real domain.
    */
-  url: 'https://monster-survival-guide.pages.dev',
+  url: 'https://monster-survival-guide.com',
   defaultOgImage: '/og-default.png',
   season: 'Season One',
 } as const;
