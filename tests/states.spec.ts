@@ -91,7 +91,8 @@ test('comments show skeleton then empty, and keep submit disabled until the form
   });
 
   await page.goto('/wendigo/');
-  await expect(page.locator('[data-comments-loading] [data-ui-state="skeleton"]')).toBeVisible();
+  await expect(page.locator('[data-comments-loading] [data-ui-state="loading"]')).toBeVisible();
+  await expect(page.locator('[data-comments-skeleton]')).toBeVisible();
   await expect(page.locator('[data-comments-section]')).toHaveAttribute('aria-busy', 'true');
   release();
   await expect(page.locator('[data-comments-empty] [data-ui-state="empty"]')).toBeVisible();

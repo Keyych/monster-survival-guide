@@ -40,13 +40,18 @@ const { slug } = Astro.props;
       body="Comments are being pulled from the archive. The entry itself is already on the page."
       status="Loading"
     />
-    <UiState
-      kind="skeleton"
-      compact
-      kicker="State · Skeleton"
-      title="Ledger placeholders"
-      status="Skeleton"
-    />
+    <div class="ui-skeleton" data-comments-skeleton aria-hidden="true">
+      <div class="ui-skeleton__row">
+        <span class="ui-skeleton__bar ui-skeleton__bar--author"></span>
+        <span class="ui-skeleton__bar ui-skeleton__bar--line"></span>
+        <span class="ui-skeleton__bar ui-skeleton__bar--short"></span>
+      </div>
+      <div class="ui-skeleton__row">
+        <span class="ui-skeleton__bar ui-skeleton__bar--author"></span>
+        <span class="ui-skeleton__bar ui-skeleton__bar--line"></span>
+        <span class="ui-skeleton__bar ui-skeleton__bar--short"></span>
+      </div>
+    </div>
   </div>
 
   <ol class="comments-list" data-comments-list aria-live="polite"></ol>

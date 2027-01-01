@@ -197,12 +197,15 @@
 }
 
 .offline-banner {
-  position: sticky;
+  position: fixed;
   top: 0;
+  left: 0;
+  right: 0;
   z-index: 40;
   display: flex;
   justify-content: center;
-  padding: 0 16px;
+  padding: 8px 16px 0;
+  pointer-events: none;
 }
 
 .offline-banner[hidden] {
@@ -216,6 +219,7 @@
 
 .offline-banner .ui-state {
   margin: 0;
+  pointer-events: auto;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
