@@ -53,7 +53,7 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
   page,
 }) => {
   await page.goto('/states/');
-  await page.getByRole('button', { name: 'How to use this notebook' }).click();
+  await page.getByRole('button', { name: 'How to get around' }).click();
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
@@ -65,7 +65,7 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
   });
   expect(lightGap).toBeLessThan(140);
 
-  await page.getByRole('button', { name: 'How to use this notebook' }).click();
+  await page.getByRole('button', { name: 'How to get around' }).click();
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await page.keyboard.press('Escape');
   await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
@@ -80,9 +80,9 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
 
 test('states preview uses the site-wide paper switch', async ({ page }) => {
   await page.goto('/states/');
-  await expect(page.getByRole('button', { name: 'How to use this notebook' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'How to get around' })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Light paper' })).toHaveCount(0);
-  await page.getByRole('button', { name: 'How to use this notebook' }).click();
+  await page.getByRole('button', { name: 'How to get around' }).click();
   await expect(page.getByRole('group', { name: 'Paper' })).toBeVisible();
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');

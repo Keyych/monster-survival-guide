@@ -132,21 +132,8 @@
   overflow: auto;
 }
 
-.guide-notes__section {
-  margin: 0 0 12px;
-}
-
-.guide-notes__section h3 {
-  margin: 0 0 4px;
-  font-family: 'Anonymous Pro', monospace;
-  font-size: 0.58rem;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-  color: var(--margin);
-}
-
-.guide-notes__section p {
-  margin: 0;
+.guide-notes__line {
+  margin: 0 0 10px;
   font-size: 0.92rem;
   line-height: 1.45;
   color: var(--ink);

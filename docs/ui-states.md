@@ -119,20 +119,21 @@ the status is already `filled` or `unfill-optimized`. Print styles hide ads.
 
 ## Notebook bookmark and navigation notes
 
-The top-right chrome is a single `i` tab. It opens a ribbon panel with short
-notes on how to use the site. The Paper switch lives at the foot of that panel,
+The top-right chrome is a single `i` tab. It opens a ribbon panel with a short
+"How to get around" guide: the entry back link, the home-page Menu stamp, and
+where contact and Terms live. The Paper switch lives at the foot of that panel,
 not in the page chrome.
 
-| File                              | Role                                                            |
-| --------------------------------- | --------------------------------------------------------------- |
-| `src/config/guide-notes.ts`       | Edit this file to change the bookmark copy, headings, and links |
-| `src/components/GuideNotes.astro` | Tab, panel, focus handling, Escape / outside click / close      |
-| `src/styles/guide-notes.css`      | Ribbon look, light/dark tokens, reduced-motion unfold           |
+| File                              | Role                                                       |
+| --------------------------------- | ---------------------------------------------------------- |
+| `src/config/guide-notes.ts`       | Edit this file to change the bookmark lines and links      |
+| `src/components/GuideNotes.astro` | Tab, panel, focus handling, Escape / outside click / close |
+| `src/styles/guide-notes.css`      | Ribbon look, light/dark tokens, reduced-motion unfold      |
 
 `FieldManual.astro` and `PocketGuide.astro` both mount `GuideNotes`. Keep one
 bookmark. Do not put a second Paper switch back in the header or print toolbar.
 
-The tab is a real button named `How to use this notebook`, with `aria-expanded`
+The tab is a real button named `How to get around`, with `aria-expanded`
 and `aria-controls="guide-notes-panel"`. Opening moves focus to the panel title.
 Closing with the close control, Escape, or an outside click returns focus to the
 tab. Unfold motion runs only under `prefers-reduced-motion: no-preference`.

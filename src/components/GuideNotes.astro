@@ -39,21 +39,10 @@ import '../styles/guide-notes.css';
     </div>
 
     <div class="guide-notes__body">
-      {
-        guideNotes.sections.map((section) => (
-          <section class="guide-notes__section">
-            <h3>{section.heading}</h3>
-            <p>{section.body}</p>
-            {section.links && (
-              <p class="guide-notes__links">
-                {section.links.map((link) => (
-                  <a href={link.href}>{link.label}</a>
-                ))}
-              </p>
-            )}
-          </section>
-        ))
-      }
+      {guideNotes.lines.map((line) => <p class="guide-notes__line">{line}</p>)}
+      <p class="guide-notes__links">
+        {guideNotes.links.map((link) => <a href={link.href}>{link.label}</a>)}
+      </p>
     </div>
 
     <div class="guide-notes__paper">

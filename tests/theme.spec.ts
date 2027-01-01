@@ -10,8 +10,8 @@ const chromePages = [
 ];
 
 async function openNotes(page: Page) {
-  await page.getByRole('button', { name: 'How to use this notebook' }).click();
-  await expect(page.getByRole('dialog', { name: 'How to use this notebook' })).toBeVisible();
+  await page.getByRole('button', { name: 'How to get around' }).click();
+  await expect(page.getByRole('dialog', { name: 'How to get around' })).toBeVisible();
 }
 
 test('paper switch lives inside the notebook bookmark', async ({ page }) => {
