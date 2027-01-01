@@ -40,9 +40,6 @@ import '../styles/guide-notes.css';
 
     <div class="guide-notes__body">
       {guideNotes.lines.map((line) => <p class="guide-notes__line">{line}</p>)}
-      <p class="guide-notes__links">
-        {guideNotes.links.map((link) => <a href={link.href}>{link.label}</a>)}
-      </p>
     </div>
 
     <div class="guide-notes__paper">

@@ -126,7 +126,7 @@ not in the page chrome.
 
 | File                              | Role                                                       |
 | --------------------------------- | ---------------------------------------------------------- |
-| `src/config/guide-notes.ts`       | Edit this file to change the bookmark lines and links      |
+| `src/config/guide-notes.ts`       | Edit this file to change the three bookmark lines          |
 | `src/components/GuideNotes.astro` | Tab, panel, focus handling, Escape / outside click / close |
 | `src/styles/guide-notes.css`      | Ribbon look, light/dark tokens, reduced-motion unfold      |
 

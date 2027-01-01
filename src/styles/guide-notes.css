@@ -139,24 +139,13 @@
   color: var(--ink);
 }
 
-.guide-notes__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 12px;
-  margin-top: 6px !important;
-}
-
-.guide-notes__links a {
-  font-family: 'Anonymous Pro', monospace;
-  font-size: 0.62rem;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--faded);
+.guide-notes__line:last-child {
+  margin-bottom: 0;
 }
 
 .guide-notes__paper {
   flex: 0 0 auto;
-  margin-top: 4px;
+  margin-top: 12px;
   padding-top: 12px;
   border-top: 1px solid var(--rule);
   background: var(--paper);

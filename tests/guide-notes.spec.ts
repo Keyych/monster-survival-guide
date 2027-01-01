@@ -35,7 +35,8 @@ test('bookmark opens notes, moves focus in, and returns it on close', async ({ p
   await expect(page.locator('#guide-notes-title')).toBeFocused();
   await expect(panel.getByText('← All entries sits at the top of the page')).toBeVisible();
   await expect(panel.getByText('Menu stamp at the top middle')).toBeVisible();
-  await expect(panel.getByRole('link', { name: 'About' })).toBeVisible();
+  await expect(panel.getByRole('link', { name: 'Home' })).toHaveCount(0);
+  await expect(panel.getByRole('link', { name: 'About' })).toHaveCount(0);
   await expect(panel.getByRole('group', { name: 'Paper' })).toBeVisible();
 
   await page.getByRole('button', { name: 'Close notebook notes' }).click();
