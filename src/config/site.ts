@@ -43,7 +43,7 @@ export const contact: {
   email: string | null;
   correctionsEmail: string | null;
 } = {
-  email: 'hello@monstersurvivalguide.show',
+  email: 'key.devs.key@gmail.com',
   correctionsEmail: 'corrections@monstersurvivalguide.show',
 };
 
