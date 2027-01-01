@@ -1,0 +1,128 @@
+---
+/**
+ * Notebook bookmark: an "i" tab at the top right that unfolds navigation notes.
+ * The Paper switch lives at the foot of this panel so the chrome stays to one control.
+ */
+import { guideNotes } from '../config/guide-notes.ts';
+import ThemeToggle from './ThemeToggle.astro';
+import '../styles/guide-notes.css';
+---
+
+<div class="guide-notes" data-guide-notes>
+  <button
+    type="button"
+    class="guide-notes__tab"
+    data-guide-notes-open
+    aria-expanded="false"
+    aria-controls="guide-notes-panel"
+    aria-label={guideNotes.openLabel}
+  >
+    <span aria-hidden="true">i</span>
+  </button>
+
+  <div
+    class="guide-notes__panel"
+    id="guide-notes-panel"
+    data-guide-notes-panel
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="guide-notes-title"
+    hidden
+  >
+    <div class="guide-notes__ribbon" aria-hidden="true"></div>
+    <div class="guide-notes__head">
+      <p class="guide-notes__kicker">{guideNotes.kicker}</p>
+      <h2 class="guide-notes__title" id="guide-notes-title" tabindex="-1">{guideNotes.title}</h2>
+      <button type="button" class="guide-notes__close" data-guide-notes-close>
+        {guideNotes.closeLabel}
+      </button>
+    </div>
+
+    <div class="guide-notes__body">
+      {
+        guideNotes.sections.map((section) => (
+          <section class="guide-notes__section">
+            <h3>{section.heading}</h3>
+            <p>{section.body}</p>
+            {section.links && (
+              <p class="guide-notes__links">
+                {section.links.map((link) => (
+                  <a href={link.href}>{link.label}</a>
+                ))}
+              </p>
+            )}
+          </section>
+        ))
+      }
+    </div>
+
+    <div class="guide-notes__paper">
+      <ThemeToggle />
+    </div>
+  </div>
+</div>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-guide-notes]');
+  const openBtn = root?.querySelector<HTMLButtonElement>('[data-guide-notes-open]');
+  const closeBtn = root?.querySelector<HTMLButtonElement>('[data-guide-notes-close]');
+  const panel = root?.querySelector<HTMLElement>('[data-guide-notes-panel]');
+  const title = panel?.querySelector<HTMLElement>('#guide-notes-title');
+
+  function isOpen() {
+    return openBtn?.getAttribute('aria-expanded') === 'true';
+  }
+
+  function setOpen(next: boolean) {
+    if (!openBtn || !panel) return;
+    openBtn.setAttribute('aria-expanded', String(next));
+    panel.hidden = !next;
+    document.documentElement.toggleAttribute('data-guide-notes-open', next);
+    if (next) {
+      title?.focus();
+    } else {
+      openBtn.focus();
+    }
+  }
+
+  openBtn?.addEventListener('click', () => {
+    setOpen(!isOpen());
+  });
+
+  closeBtn?.addEventListener('click', () => {
+    setOpen(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.preventDefault();
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener('pointerdown', (event) => {
+    if (!isOpen() || !root) return;
+    const target = event.target;
+    if (target instanceof Node && !root.contains(target)) setOpen(false);
+  });
+
+  panel?.addEventListener('keydown', (event) => {
+    if (event.key !== 'Tab' || !isOpen() || !panel) return;
+    const focusable = Array.from(
+      panel.querySelectorAll<HTMLElement>(
+        'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+      ),
+    );
+    if (focusable.length === 0) return;
+    const first = focusable[0];
+    const last = focusable[focusable.length - 1];
+    const active = document.activeElement;
+    if (event.shiftKey && (active === first || active === title)) {
+      event.preventDefault();
+      last.focus();
+    } else if (!event.shiftKey && active === last) {
+      event.preventDefault();
+      first.focus();
+    }
+  });
+</script>

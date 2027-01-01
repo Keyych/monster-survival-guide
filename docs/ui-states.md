@@ -1,4 +1,4 @@
-# UI states, offline handling, ads, and theme
+# UI states, offline handling, ads, theme, and notebook notes
 
 Notes for coding agents updating this site. Keep the field-manual voice: paper,
 ink, monospace labels, classification sign-off. Do not invent a second theme
@@ -89,8 +89,8 @@ It is `noindex`, listed in `public/robots.txt` as disallowed, and filtered out
 of the sitemap in `astro.config.mjs`. RSS only lists published monster entries,
 so `/states/` is not in the feed either.
 
-Use the site-wide Paper switch on that page. Do not add a preview-only Light
-paper / Dark paper toggle.
+Use the Paper switch inside the notebook bookmark on that page. Do not add a
+preview-only Light paper / Dark paper toggle.
 
 ## Offline banner and service worker
 
@@ -117,16 +117,36 @@ normal flow while AdSense requests a fill. Do not hide it up front: a
 never sets `data-ad-status`, a 2500ms timeout marks the slot `unfilled` unless
 the status is already `filled` or `unfill-optimized`. Print styles hide ads.
 
+## Notebook bookmark and navigation notes
+
+The top-right chrome is a single `i` tab. It opens a ribbon panel with short
+notes on how to use the site. The Paper switch lives at the foot of that panel,
+not in the page chrome.
+
+| File                              | Role                                                            |
+| --------------------------------- | --------------------------------------------------------------- |
+| `src/config/guide-notes.ts`       | Edit this file to change the bookmark copy, headings, and links |
+| `src/components/GuideNotes.astro` | Tab, panel, focus handling, Escape / outside click / close      |
+| `src/styles/guide-notes.css`      | Ribbon look, light/dark tokens, reduced-motion unfold           |
+
+`FieldManual.astro` and `PocketGuide.astro` both mount `GuideNotes`. Keep one
+bookmark. Do not put a second Paper switch back in the header or print toolbar.
+
+The tab is a real button named `How to use this notebook`, with `aria-expanded`
+and `aria-controls="guide-notes-panel"`. Opening moves focus to the panel title.
+Closing with the close control, Escape, or an outside click returns focus to the
+tab. Unfold motion runs only under `prefers-reduced-motion: no-preference`.
+
 ## Theme toggle
 
 One site-wide Paper switch: Light, Dark, Device. Device is the default and
-follows `prefers-color-scheme`.
+follows `prefers-color-scheme`. The compact control sits inside the bookmark.
 
-| File                               | Role                                                                                                      |
-| ---------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| `src/components/ThemeScript.astro` | Inline in `<head>` of `FieldManual.astro` and `PocketGuide.astro`. Runs before first paint                |
-| `src/components/ThemeToggle.astro` | Chrome control. Field Manual pages put it at the top of `main`; pocket guides put it in the print toolbar |
-| `src/styles/theme.css`             | Toggle styles, `html[data-theme='dark']` tokens, doodle invert, no-JS `prefers-color-scheme` fallback     |
+| File                               | Role                                                                                                  |
+| ---------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| `src/components/ThemeScript.astro` | Inline in `<head>` of `FieldManual.astro` and `PocketGuide.astro`. Runs before first paint            |
+| `src/components/ThemeToggle.astro` | Compact Light / Dark / Device control, rendered at the foot of `GuideNotes.astro`                     |
+| `src/styles/theme.css`             | Toggle styles, `html[data-theme='dark']` tokens, doodle invert, no-JS `prefers-color-scheme` fallback |
 
 Storage key: `localStorage['msg-theme']` with values `light`, `dark`, or
 `system`. Missing or blocked storage is treated as `system`.
@@ -146,16 +166,18 @@ palettes. Black-ink doodles invert on dark paper
 `.rank-study img`). Print clears that filter. Visitors with JavaScript off still
 get the `prefers-color-scheme: dark` fallback in `theme.css`.
 
-Any new page chrome must include `ThemeScript` in `<head>` and `ThemeToggle` in
-the visible chrome. Check comments, pocket guides, doodles, ad slots, the
-offline banner, and `UiState` panels in both themes.
+Any new page chrome must include `ThemeScript` in `<head>` and `GuideNotes` on
+the notebook. Check comments, pocket guides, doodles, ad slots, the offline
+banner, the bookmark, and `UiState` panels in both themes.
 
 ## Tests
 
 - `tests/states.spec.ts` — specimens, sitemap/RSS exclusion, comments cycle,
   search empty, offline banner, reduced motion
-- `tests/theme.spec.ts` — switch on chrome pages, persistence, Device matching,
-  no-flash first paint, reduced motion
+- `tests/theme.spec.ts` — Paper switch inside the bookmark, persistence, Device
+  matching, no-flash first paint, reduced motion
+- `tests/guide-notes.spec.ts` — `i` tab on chrome pages, open/close, focus,
+  Escape, outside click, mobile width, reduced motion
 
 CI runs `npm run check`, Prettier, `PUBLISH_DRAFTS=1 npm run build`, and
 Playwright.

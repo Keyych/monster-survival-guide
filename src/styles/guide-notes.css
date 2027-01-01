@@ -1,0 +1,219 @@
+/* ============================================================================
+ * Notebook bookmark. The "i" tab sits at the top-right of the paper.
+ * The panel unfolds from the top edge like a ribbon tucked into the journal.
+ * ========================================================================== */
+
+.guide-notes {
+  position: absolute;
+  top: 0;
+  right: 14px;
+  z-index: 35;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+.guide-notes__tab {
+  position: relative;
+  z-index: 2;
+  width: 28px;
+  height: 42px;
+  margin: 0;
+  padding: 10px 0 0;
+  border: 1px solid var(--rule);
+  border-top: 0;
+  background: var(--aged, var(--paper));
+  color: var(--ink);
+  font-family: 'Sorts Mill Goudy', Georgia, serif;
+  font-style: italic;
+  font-size: 1.05rem;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 1px 2px 0 rgba(0, 0, 0, 0.12);
+  clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
+}
+
+.guide-notes__tab:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 3px;
+}
+
+.guide-notes__tab[aria-expanded='true'] {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.guide-notes__panel {
+  position: absolute;
+  top: 36px;
+  right: 0;
+  display: flex;
+  flex-direction: column;
+  width: min(320px, calc(100vw - 28px));
+  max-height: min(78vh, 680px);
+  overflow: hidden;
+  padding: 16px 16px 14px;
+  background: var(--paper);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  box-shadow:
+    0 10px 28px rgba(0, 0, 0, 0.22),
+    2px 2px 0 rgba(0, 0, 0, 0.08);
+  transform-origin: top right;
+}
+
+.guide-notes__ribbon {
+  position: absolute;
+  top: -10px;
+  right: 8px;
+  width: 18px;
+  height: 18px;
+  background: var(--aged, var(--paper));
+  border-left: 1px solid var(--rule);
+  border-top: 1px solid var(--rule);
+  transform: rotate(45deg);
+}
+
+.guide-notes__head {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 4px 10px;
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+
+.guide-notes__kicker {
+  grid-column: 1;
+  margin: 0;
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--margin);
+}
+
+.guide-notes__title {
+  grid-column: 1;
+  margin: 0;
+  font-family: 'Sorts Mill Goudy', Georgia, serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.guide-notes__title:focus {
+  outline: none;
+}
+
+.guide-notes__close {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: start;
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.52rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--faded);
+  background: transparent;
+  border: 1px solid var(--rule);
+  padding: 6px 8px;
+  cursor: pointer;
+}
+
+.guide-notes__close:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 2px;
+}
+
+.guide-notes__body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+
+.guide-notes__section {
+  margin: 0 0 12px;
+}
+
+.guide-notes__section h3 {
+  margin: 0 0 4px;
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--margin);
+}
+
+.guide-notes__section p {
+  margin: 0;
+  font-size: 0.92rem;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.guide-notes__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  margin-top: 6px !important;
+}
+
+.guide-notes__links a {
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faded);
+}
+
+.guide-notes__paper {
+  flex: 0 0 auto;
+  margin-top: 4px;
+  padding-top: 12px;
+  border-top: 1px solid var(--rule);
+  background: var(--paper);
+}
+
+.guide-notes .theme-toggle {
+  justify-content: space-between;
+  margin: 0;
+}
+
+.guide-notes .theme-toggle__group button {
+  padding: 5px 7px;
+  font-size: 0.52rem;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .guide-notes__panel {
+    transition:
+      transform 180ms ease,
+      opacity 180ms ease;
+  }
+
+  .guide-notes__panel[hidden] {
+    display: block !important;
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-10px) scaleY(0.96);
+  }
+}
+
+@media (max-width: 600px) {
+  .guide-notes {
+    right: 8px;
+  }
+
+  .guide-notes__panel {
+    width: min(300px, calc(100vw - 20px));
+    max-height: min(74vh, 600px);
+  }
+}
+
+@media print {
+  .guide-notes {
+    display: none !important;
+  }
+}

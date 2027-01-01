@@ -5,7 +5,7 @@ import { recordLabels } from '../lib/entry-sections.ts';
 import InkIllustration from '../components/InkIllustration.astro';
 import NotebookMotion from '../components/NotebookMotion.astro';
 import ThemeScript from '../components/ThemeScript.astro';
-import ThemeToggle from '../components/ThemeToggle.astro';
+import GuideNotes from '../components/GuideNotes.astro';
 import '../styles/field-manual.css';
 import '../styles/theme.css';
 import '@fontsource/sorts-mill-goudy/400.css';
@@ -54,11 +54,11 @@ const entryUrl = new URL(entryPath, site.url).href;
   <body>
     <a class="skip-link" href="#pocket-sheet">Skip to main content</a>
     <div class="document" data-notebook-page>
+      <GuideNotes />
       <div class="doc-inner">
         <nav class="print-toolbar" aria-label="Pocket guide actions">
           <a href={`${entryPath}#six-rules`}>← Back to the entry</a>
           <button type="button" data-print>Print / Save PDF</button>
-          <ThemeToggle />
           <p>A5 portrait · Print at 100% · Disable browser headers and footers</p>
         </nav>
         <main class="pocket-sheet" id="pocket-sheet" tabindex="-1">

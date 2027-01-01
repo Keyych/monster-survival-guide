@@ -1,4 +1,4 @@
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 
 const chromePages = [
   '/wendigo/',
@@ -9,15 +9,23 @@ const chromePages = [
   ...(process.env.PUBLISH_DRAFTS === '1' ? ['/drafts/', '/drafts/banshee/'] : []),
 ];
 
-test('paper switch is on the main notebook pages', async ({ page }) => {
+async function openNotes(page: Page) {
+  await page.getByRole('button', { name: 'How to use this notebook' }).click();
+  await expect(page.getByRole('dialog', { name: 'How to use this notebook' })).toBeVisible();
+}
+
+test('paper switch lives inside the notebook bookmark', async ({ page }) => {
   for (const path of chromePages) {
     await page.goto(path);
+    await expect(page.getByRole('group', { name: 'Paper' })).toHaveCount(0);
+    await openNotes(page);
     await expect(page.getByRole('group', { name: 'Paper' }), path).toBeVisible();
   }
 });
 
 test('paper switch changes theme and remembers the choice', async ({ page }) => {
   await page.goto('/wendigo/');
+  await openNotes(page);
   await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
   await expect(page.locator('html')).toHaveAttribute('data-theme-pref', 'dark');
@@ -25,6 +33,7 @@ test('paper switch changes theme and remembers the choice', async ({ page }) => 
 
   await page.reload();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
+  await openNotes(page);
   await expect(page.getByRole('button', { name: 'Dark', exact: true })).toHaveAttribute(
     'aria-pressed',
     'true',
@@ -44,6 +53,7 @@ test('device preference follows prefers-color-scheme until a choice is stored', 
   await expect(page.locator('html')).toHaveAttribute('data-theme-pref', 'system');
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
 
+  await openNotes(page);
   await page.getByRole('button', { name: 'Light', exact: true }).click();
   await page.emulateMedia({ colorScheme: 'dark' });
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
@@ -68,6 +78,7 @@ test('saved dark theme is applied before first paint', async ({ page }) => {
 test('theme switch does not animate when reduced motion is requested', async ({ page }) => {
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await page.goto('/states/');
+  await openNotes(page);
   const durationMs = await page
     .locator('.theme-toggle__group button')
     .first()
