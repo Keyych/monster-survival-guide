@@ -37,24 +37,35 @@
 }
 
 .guide-notes__tab span {
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
+  display: block;
+  position: relative;
   width: 100%;
   height: 100%;
   padding-top: 12px;
-  border: 2px solid var(--guide-tab-edge);
-  border-top: 0;
-  background: var(--guide-tab-fill);
+  border: 0;
+  background: var(--guide-tab-edge);
   color: inherit;
+  text-align: center;
   filter: drop-shadow(0 0 0.8px #d4af37) drop-shadow(0 0 0.8px #d4af37)
     drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.35));
   clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
 }
 
+/* Inner oxblood, inset 2px so the gold fill traces the sides and both V edges. */
+.guide-notes__tab span::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--guide-tab-fill);
+  clip-path: polygon(2px 0, calc(100% - 2px) 0, calc(100% - 2px) 37.91px, 50% 47.62px, 2px 37.91px);
+}
+
 .guide-notes__tab:hover span {
-  background: var(--guide-tab-hover);
   color: var(--guide-tab-hover-ink);
+}
+
+.guide-notes__tab:hover span::before {
+  background: var(--guide-tab-hover);
 }
 
 .guide-notes__tab:focus-visible {
@@ -65,9 +76,12 @@
 
 .guide-notes__tab[aria-expanded='true'] span,
 .guide-notes__tab[aria-expanded='true']:hover span {
-  background: #5c0e0c;
   color: var(--guide-tab-ink);
-  border-color: var(--guide-tab-edge);
+}
+
+.guide-notes__tab[aria-expanded='true'] span::before,
+.guide-notes__tab[aria-expanded='true']:hover span::before {
+  background: #5c0e0c;
 }
 
 .guide-notes__panel {
@@ -217,6 +231,16 @@
 
   .guide-notes__tab span {
     padding-top: 13px;
+  }
+
+  .guide-notes__tab span::before {
+    clip-path: polygon(
+      2px 0,
+      calc(100% - 2px) 0,
+      calc(100% - 2px) 39.46px,
+      50% 49.63px,
+      2px 39.46px
+    );
   }
 
   .guide-notes__panel {

@@ -133,7 +133,9 @@ not in the page chrome.
 `FieldManual.astro` and `PocketGuide.astro` both mount `GuideNotes`. Keep one
 bookmark. Do not put a second Paper switch back in the header or print toolbar.
 
-The tab is a real button named `How to get around`, with `aria-expanded`
+The closed tab is an oxblood ribbon with a 2px gold edge that follows the
+sides and both edges of the V notch. The tab is a real button named
+`How to get around`, with `aria-expanded`
 and `aria-controls="guide-notes-panel"`. Opening moves focus to the panel title.
 Closing with the close control, Escape, or an outside click returns focus to the
 tab. Unfold motion runs only under `prefers-reduced-motion: no-preference`.

@@ -90,16 +90,21 @@ test('closed bookmark tab stays high-contrast in light and dark', async ({ page 
     const metrics = await tab.evaluate((el) => {
       const mark = el.querySelector('span');
       const style = getComputedStyle(mark ?? el);
+      const fill = getComputedStyle(mark ?? el, '::before');
       const box = el.getBoundingClientRect();
       return {
         color: style.color,
-        background: style.backgroundColor,
+        background: fill.backgroundColor,
+        edge: style.backgroundColor,
+        clip: fill.clipPath,
         width: box.width,
         height: box.height,
       };
     });
 
     expect(contrastRatio(metrics.color, metrics.background), theme).toBeGreaterThanOrEqual(4.5);
+    expect(metrics.edge, theme).toBe('rgb(212, 175, 55)');
+    expect(metrics.clip, theme).toContain('polygon');
     expect(metrics.width, theme).toBeGreaterThanOrEqual(34);
     expect(metrics.height, theme).toBeGreaterThanOrEqual(50);
   }
