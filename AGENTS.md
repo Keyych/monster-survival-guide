@@ -42,3 +42,11 @@ creature's features or reducing it to a handful of faint lines.
 
 Keep the page's notebook character and uncaptioned doodles when integrating
 artwork. Source-context notes belong to the entry's text, not an artwork title.
+
+## UI states, offline, ads, and theme
+
+Read [`docs/ui-states.md`](docs/ui-states.md) before changing interface states,
+the comments ledger panels, `/states/`, the offline banner or service worker,
+AdSense slot collapse, or the site-wide Paper switch. Use `UiState` for those
+seven states. Keep one theme mechanism: `ThemeScript` in `<head>`,
+`ThemeToggle` in the chrome, and `localStorage['msg-theme']`.
