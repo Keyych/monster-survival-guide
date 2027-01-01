@@ -49,6 +49,31 @@ test('states preview lists all seven specimens and stays out of the sitemap', as
   expect(await rss.text()).not.toContain('/states/');
 });
 
+test('states preview has no empty ad gap above the stamps in light or dark paper', async ({
+  page,
+}) => {
+  await page.goto('/states/');
+  await page.getByRole('button', { name: 'Light paper' }).click();
+  await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
+  const lightGap = await page.evaluate(() => {
+    const bar = document.querySelector('.classification-bar');
+    const stamps = document.querySelector('.stamp-row');
+    if (!bar || !stamps) return null;
+    return Math.round(stamps.getBoundingClientRect().top - bar.getBoundingClientRect().bottom);
+  });
+  expect(lightGap).toBeLessThan(80);
+
+  await page.getByRole('button', { name: 'Dark paper' }).click();
+  await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
+  const darkGap = await page.evaluate(() => {
+    const bar = document.querySelector('.classification-bar');
+    const stamps = document.querySelector('.stamp-row');
+    if (!bar || !stamps) return null;
+    return Math.round(stamps.getBoundingClientRect().top - bar.getBoundingClientRect().bottom);
+  });
+  expect(darkGap).toBeLessThan(80);
+});
+
 test('states preview can switch between light and dark paper', async ({ page }) => {
   await page.goto('/states/');
   await page.getByRole('button', { name: 'Dark paper' }).click();
