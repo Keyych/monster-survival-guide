@@ -57,11 +57,68 @@ test('bookmark closes with Escape and an outside click', async ({ page }) => {
   await expect(page.getByRole('dialog', { name: 'How to get around' })).toBeHidden();
 });
 
+function contrastRatio(foreground: string, background: string) {
+  const parse = (value: string) => {
+    const match = value.match(/rgba?\((\d+),\s*(\d+),\s*(\d+)/);
+    if (!match) throw new Error(`Unparsed color: ${value}`);
+    return [Number(match[1]), Number(match[2]), Number(match[3])] as const;
+  };
+  const channel = (value: number) => {
+    const scaled = value / 255;
+    return scaled <= 0.04045 ? scaled / 12.92 : ((scaled + 0.055) / 1.055) ** 2.4;
+  };
+  const luminance = (value: string) => {
+    const [r, g, b] = parse(value);
+    return 0.2126 * channel(r) + 0.7152 * channel(g) + 0.0722 * channel(b);
+  };
+  const lighter = Math.max(luminance(foreground), luminance(background));
+  const darker = Math.min(luminance(foreground), luminance(background));
+  return (lighter + 0.05) / (darker + 0.05);
+}
+
+test('closed bookmark tab stays high-contrast in light and dark', async ({ page }) => {
+  await page.goto('/wendigo/');
+  const tab = page.getByRole('button', { name: 'How to get around' });
+  await expect(tab).toHaveAttribute('aria-label', 'How to get around');
+
+  for (const theme of ['light', 'dark'] as const) {
+    await page.evaluate((next) => {
+      localStorage.setItem('msg-theme', next);
+      document.documentElement.setAttribute('data-theme', next);
+    }, theme);
+
+    const metrics = await tab.evaluate((el) => {
+      const mark = el.querySelector('span');
+      const style = getComputedStyle(mark ?? el);
+      const box = el.getBoundingClientRect();
+      return {
+        color: style.color,
+        background: style.backgroundColor,
+        width: box.width,
+        height: box.height,
+      };
+    });
+
+    expect(contrastRatio(metrics.color, metrics.background), theme).toBeGreaterThanOrEqual(4.5);
+    expect(metrics.width, theme).toBeGreaterThanOrEqual(34);
+    expect(metrics.height, theme).toBeGreaterThanOrEqual(50);
+  }
+
+  await tab.focus();
+  await expect(tab).toBeFocused();
+});
+
 test('bookmark stays usable on a mobile viewport', async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto('/wendigo/');
   const tab = page.getByRole('button', { name: 'How to get around' });
   await expect(tab).toBeVisible();
+  const tabBox = await tab.boundingBox();
+  expect(tabBox).toBeTruthy();
+  expect(tabBox!.x).toBeGreaterThanOrEqual(0);
+  expect(tabBox!.x + tabBox!.width).toBeLessThanOrEqual(390);
+  expect(tabBox!.width).toBeGreaterThanOrEqual(36);
+  expect(tabBox!.height).toBeGreaterThanOrEqual(52);
   await tab.click();
   const panel = page.getByRole('dialog', { name: 'How to get around' });
   await expect(panel).toBeVisible();
