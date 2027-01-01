@@ -1,5 +1,8 @@
 # Monster Survival Guide
 
+Agent notes for Claude Code, ChatGPT/Codex, and other coding tools:
+[AGENTS.md](AGENTS.md) (source of truth) and [CLAUDE.md](CLAUDE.md).
+
 A field-manual-themed website cataloguing cryptids and folklore entities —
 origins, behaviour, documented encounters, and six survival rules per entry.
 Built with [Astro](https://astro.build) and hosted on Cloudflare Pages.
