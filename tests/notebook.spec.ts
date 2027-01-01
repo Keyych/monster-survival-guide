@@ -19,11 +19,17 @@ const pages = [
   '/drafts/banshee/pocket/',
 ];
 
+// The draft pages are only there to measure in a build made with
+// PUBLISH_DRAFTS=1; see astro.config.mjs.
+const measured = pages.filter(
+  (path) => process.env.PUBLISH_DRAFTS === '1' || !path.startsWith('/drafts/'),
+);
+
 for (const width of [1280, 375]) {
   test(`all page types share notebook geometry at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 900 });
     let expected: { width: number; x: number; left: string; right: string } | undefined;
-    for (const path of pages) {
+    for (const path of measured) {
       await page.goto(path);
       const geometry = await page.locator('[data-notebook-page]').evaluate((sheet) => {
         const rect = sheet.getBoundingClientRect();

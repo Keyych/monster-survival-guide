@@ -1,0 +1,15 @@
+Monster Survival Guide
+Copyright © 2026 Stallbaumers. All rights reserved.
+
+This repository is not open source. No licence is granted to use, copy,
+modify, publish or distribute any part of it.
+
+That covers the entries and other writing under src/content, the
+illustrations under src/assets, the page design, and the code. Being able to
+read this repository is not permission to reuse it: it may not be copied,
+re-hosted, rebuilt from, or used to train a machine-learning model without
+written permission from the copyright holder.
+
+Third-party packages listed in package.json remain under their own licences.
+
+The terms for the published site are at /terms/.

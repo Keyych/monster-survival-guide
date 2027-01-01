@@ -16,7 +16,11 @@ jobs:
           cache: 'npm'
       - run: npm ci
       - run: npm run check
+      # The draft tests need /drafts/ in the build. Only CI asks for it; a
+      # deploy never does (see withholdDrafts in astro.config.mjs).
       - run: npm run build
+        env:
+          PUBLISH_DRAFTS: '1'
       - run: npm run format:check
       - uses: actions/upload-artifact@v4
         with:
@@ -26,7 +30,10 @@ jobs:
 
   e2e:
     needs: build
-    runs-on: ubuntu-latest
+    # Pinned, not ubuntu-latest: that label moved to Ubuntu 26.04, and the
+    # Playwright this repo pins cannot install Chromium there. Go back to
+    # ubuntu-latest once @playwright/test is upgraded to a release that can.
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -40,6 +47,8 @@ jobs:
           path: dist
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+        env:
+          PUBLISH_DRAFTS: '1'
 
   lighthouse:
     needs: build

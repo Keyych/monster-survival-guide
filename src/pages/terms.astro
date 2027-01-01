@@ -1,0 +1,127 @@
+---
+import FieldManual from '../layouts/FieldManual.astro';
+import StampRow from '../components/StampRow.astro';
+import DocMeta from '../components/DocMeta.astro';
+import DocTitle from '../components/DocTitle.astro';
+import Section from '../components/Section.astro';
+import { site, contact } from '../config/site.ts';
+import '../styles/pages/about.css';
+---
+
+<FieldManual
+  title="Terms of Use"
+  description="What you may and may not do with the Monster Survival Guide's entries, illustrations and code."
+  classification="monster survival guide  —  terms of use"
+  bottomBar="monster survival guide  ·  terms of use  ·  all rights reserved"
+>
+  <StampRow red="Terms" faded="Reading" blue="Reuse" />
+  <DocMeta
+    rows={[
+      { label: 'DOCUMENT TYPE', value: 'Terms of Use' },
+      { label: 'LAST UPDATED', value: '17 December 2026' },
+      { label: 'RIGHTS', value: `© 2026 ${site.signature} — All rights reserved` },
+    ]}
+  />
+  <DocTitle subtitle="Read it, share it, cite it. Do not take it.">Terms<br />of Use</DocTitle>
+
+  <Section heading="The Short Version">
+    <p>
+      These are the terms for the {site.name} website. By using the site, you agree to them. The guide
+      is free to read. It is not free to copy.
+    </p>
+  </Section>
+
+  <Section heading="What You May Do">
+    <p>
+      Read every entry, as often as you like. Share links to the site and to any page on it. Quote
+      short passages in a review, an article, a video or a classroom, with the guide named as the
+      source and a link back where the format allows one. Print an entry's pocket guide for your own
+      use.
+    </p>
+  </Section>
+
+  <Section heading="Who Owns the Guide">
+    <p>
+      The entries, the survival rules, the Monster Danger Index, the illustrations, the page design
+      and the code of this site belong to {site.signature}. All rights are reserved. The historical
+      accounts, folklore and sources the entries draw on belong to the people and traditions they
+      come from; what is owned here is the writing, the research as assembled, and the artwork.
+    </p>
+  </Section>
+
+  <Section heading="What You May Not Do">
+    <ol class="rules-list">
+      <li>
+        <span class="rule-num">01</span>
+        <span>
+          Copy, mirror or re-host the site or its entries, in whole or in substantial part, anywhere
+          else.
+        </span>
+      </li>
+      <li>
+        <span class="rule-num">02</span>
+        <span>
+          Rebuild, clone or imitate the site from its pages, its code or its artwork, by hand or
+          with an automated tool, including an AI model or agent.
+        </span>
+      </li>
+      <li>
+        <span class="rule-num">03</span>
+        <span>
+          Reuse the illustrations, or make new work in imitation of them presented as the guide's
+          own.
+        </span>
+      </li>
+      <li>
+        <span class="rule-num">04</span>
+        <span>
+          Scrape or crawl the site with a bot or script, other than a search engine indexing the
+          public pages or a feed reader following the RSS feed.
+        </span>
+      </li>
+      <li>
+        <span class="rule-num">05</span>
+        <span>Use the guide's text or artwork to train an AI model.</span>
+      </li>
+      <li>
+        <span class="rule-num">06</span>
+        <span>
+          Sell the guide's content, put it behind a paywall, or republish it as a book, an app, a
+          video script or a podcast without permission.
+        </span>
+      </li>
+    </ol>
+  </Section>
+
+  <Section heading="Comments">
+    <p>
+      A comment you leave is shown publicly under the name you give. Comments that are abusive, that
+      are spam, or that give away someone's private details may be removed.
+    </p>
+  </Section>
+
+  <Section heading="Not Advice">
+    <p>
+      The guide is folklore, history and entertainment. Its survival rules are written in the voice
+      of a field manual and are not safety, medical or legal advice. The site is offered as it is,
+      with no promise that it will always be available or free of mistakes.
+    </p>
+  </Section>
+
+  <Section heading="Asking Permission">
+    {
+      contact.email ? (
+        <p>
+          If you would like to do something these terms do not allow, ask first: write to{' '}
+          <a href={`mailto:${contact.email}`}>{contact.email}</a>. These terms may change; the date
+          at the top says when they last did.
+        </p>
+      ) : (
+        <p>
+          If you would like to do something these terms do not allow, ask first. These terms may
+          change; the date at the top says when they last did.
+        </p>
+      )
+    }
+  </Section>
+</FieldManual>

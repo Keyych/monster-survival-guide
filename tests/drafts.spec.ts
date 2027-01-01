@@ -17,9 +17,22 @@ const drafts = entries.filter((e) => e.status === 'draft');
 const slugs = drafts.map((d) => d.slug);
 const publishedCount = entries.filter((e) => e.status === 'published').length;
 const normalize = (text: string) => text.replace(/\s+/g, ' ').trim();
+// /drafts/ is only in a build made with PUBLISH_DRAFTS=1 (astro.config.mjs).
+// CI sets it for both the build and this run; a deploy never does.
+const draftsBuilt = process.env.PUBLISH_DRAFTS === '1';
+
+test('drafts are not in a build that was not asked for them', async ({ request }) => {
+  test.skip(draftsBuilt, 'this build was made with PUBLISH_DRAFTS=1');
+  expect((await request.get('/drafts/')).status()).toBe(404);
+  for (const slug of slugs) {
+    expect((await request.get(`/drafts/${slug}/`)).status(), slug).toBe(404);
+    expect((await request.get(`/drafts/${slug}/pocket/`)).status(), slug).toBe(404);
+  }
+});
 
 for (const slug of slugs) {
   test(`${slug}: draft notebook, mobile contents, and matching A5 rules`, async ({ page }) => {
+    test.skip(!draftsBuilt, 'drafts are not in this build');
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto(`/drafts/${slug}/`);
     await expect(page.locator('h1')).toHaveCount(1);
@@ -85,6 +98,7 @@ for (const slug of slugs) {
 }
 
 test('draft search is high on mobile and handles reset and no matches', async ({ page }) => {
+  test.skip(!draftsBuilt, 'drafts are not in this build');
   test.skip(drafts.length === 0, 'no drafts remain');
   const searchName = drafts[0].title.replace(/^The\s+/i, '');
   await page.setViewportSize({ width: 375, height: 812 });
