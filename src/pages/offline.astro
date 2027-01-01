@@ -1,0 +1,51 @@
+---
+import FieldManual from '../layouts/FieldManual.astro';
+import StampRow from '../components/StampRow.astro';
+import DocMeta from '../components/DocMeta.astro';
+import DocTitle from '../components/DocTitle.astro';
+import Section from '../components/Section.astro';
+import UiState from '../components/UiState.astro';
+import '../styles/pages/offline.css';
+---
+
+<FieldManual
+  title="No Connection"
+  description="The field manual could not reach the archive because this device is offline."
+  classification="monster survival guide  —  offline"
+  bottomBar="monster survival guide  ·  connection lost"
+  status="Offline"
+  noindex
+>
+  <StampRow red="Offline" faded="No Signal" blue="Hold Position" />
+  <DocMeta
+    rows={[
+      { label: 'REQUEST', value: 'Page could not be retrieved' },
+      { label: 'STATUS', value: 'Device reports no network' },
+      { label: 'NEXT STEP', value: 'Restore the connection, then reload' },
+    ]}
+  />
+  <DocTitle subtitle="The notebook is still here. The archive is not reachable from this device.">
+    No<br />Connection
+  </DocTitle>
+
+  <UiState
+    kind="offline"
+    kicker="State · Offline"
+    title="Archive unreachable"
+    body="A navigation failed because the device is offline. Pages already stored in this tab remain readable. New entries, comments, and the index search of unopened pages wait on the line."
+    status="Offline"
+  >
+    <a class="ui-state__action" href="/entries/">Return to the index</a>
+  </UiState>
+
+  <Section heading="What Still Works">
+    <p>
+      If a page was already open, it stays on the paper. Search and filters on the index work
+      against the list that was loaded. Comment filing does not: the ledger lives on the server.
+    </p>
+    <p>
+      When the connection returns, reload. The offline banner leaves on its own once the browser
+      reports that the line is back.
+    </p>
+  </Section>
+</FieldManual>

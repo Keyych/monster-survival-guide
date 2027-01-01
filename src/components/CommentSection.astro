@@ -10,6 +10,7 @@
  * comment behind moderation; pending comments don't appear in GET.
  */
 import { turnstileSiteKey } from '../config/site.ts';
+import UiState from './UiState.astro';
 interface Props {
   /** URL slug for this post — used as the comment scope. */
   slug: string;
@@ -22,6 +23,7 @@ const { slug } = Astro.props;
   aria-labelledby={`comments-${slug}`}
   data-comments-section
   data-slug={slug}
+  aria-busy="true"
 >
   <h2 class="section-head" id={`comments-${slug}`}>Comments</h2>
   <p class="comments-blurb">
@@ -29,13 +31,84 @@ const { slug } = Astro.props;
     lightly moderated — abuse, spam, or anything tipping into harassment gets removed.
   </p>
 
-  <ol class="comments-list" data-comments-list aria-live="polite">
-    <li class="comments-loading" data-comments-loading>Loading comments…</li>
-  </ol>
+  <div data-comments-loading>
+    <UiState
+      kind="loading"
+      compact
+      kicker="State · Loading"
+      title="Retrieving the ledger"
+      body="Comments are being pulled from the archive. The entry itself is already on the page."
+      status="Loading"
+    />
+    <UiState
+      kind="skeleton"
+      compact
+      kicker="State · Skeleton"
+      title="Ledger placeholders"
+      status="Skeleton"
+    />
+  </div>
 
-  <p class="comments-empty" data-comments-empty hidden>No comments yet — be the first.</p>
+  <ol class="comments-list" data-comments-list aria-live="polite"></ol>
 
-  <p class="comments-error" data-comments-error hidden role="alert"></p>
+  <div data-comments-empty hidden>
+    <UiState
+      kind="empty"
+      compact
+      kicker="State · Empty"
+      title="No notes on this page"
+      body="The comment ledger for this entry is blank. A correction, a source, or a sighting worth filing can go in the form below."
+      status="Empty"
+    />
+  </div>
+
+  <div data-comments-error hidden>
+    <UiState
+      kind="error"
+      compact
+      kicker="State · Error"
+      title="Ledger unavailable"
+      body="The comments service did not answer. The entry is intact. Try the ledger again, or return later."
+      status="Error"
+    >
+      <button type="button" class="ui-state__action" data-comments-retry>Retry ledger</button>
+    </UiState>
+  </div>
+
+  <div data-comments-offline hidden>
+    <UiState
+      kind="offline"
+      compact
+      kicker="State · Offline"
+      title="Ledger offline"
+      body="Comments cannot be retrieved or filed while this device is offline. The entry on this page is still readable."
+      status="Offline"
+    >
+      <button type="button" class="ui-state__action" data-comments-retry>Retry ledger</button>
+    </UiState>
+  </div>
+
+  <div data-comments-closed hidden>
+    <UiState
+      kind="disabled"
+      compact
+      kicker="State · Disabled"
+      title="Comments closed"
+      body="This entry is not taking notes. The ledger stays shut until the archive opens it."
+      status="Closed"
+    />
+  </div>
+
+  <div data-comments-success hidden>
+    <UiState
+      kind="success"
+      compact
+      kicker="State · Success"
+      title="Note filed"
+      body="The comment is on the page. Corrections remain welcome. Keep the tone of a field report."
+      status="Filed"
+    />
+  </div>
 
   <form class="comments-form" data-comments-form novalidate>
     <div class="comments-form-row">
@@ -75,8 +148,13 @@ const { slug } = Astro.props;
         <div class="cf-turnstile" data-sitekey={turnstileSiteKey} data-theme="auto" />
       )
     }
-    <button type="submit" class="comments-submit" data-comments-submit> Post comment </button>
-    <p class="comments-status" data-comments-status></p>
+    <button type="submit" class="comments-submit" data-comments-submit disabled>
+      Post comment
+    </button>
+    <p class="comments-hint" data-comments-hint>
+      Name and comment are required before a note can be filed.
+    </p>
+    <p class="comments-status" data-comments-status aria-live="polite"></p>
   </form>
 </section>
 
@@ -147,23 +225,6 @@ const { slug } = Astro.props;
     word-wrap: break-word;
   }
 
-  .comments-loading,
-  .comments-empty {
-    font-family: 'Anonymous Pro', monospace;
-    font-size: 0.7rem;
-    color: var(--margin);
-    letter-spacing: 0.1em;
-  }
-
-  .comments-error {
-    font-family: 'Anonymous Pro', monospace;
-    font-size: 0.7rem;
-    color: var(--warn);
-    border: 1px solid color-mix(in srgb, var(--warn) 30%, transparent);
-    background: color-mix(in srgb, var(--warn) 4%, transparent);
-    padding: 10px 14px;
-  }
-
   .comments-form {
     display: flex;
     flex-direction: column;
@@ -215,6 +276,12 @@ const { slug } = Astro.props;
     border-color: var(--ink);
   }
 
+  .comments-form input:disabled,
+  .comments-form textarea:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+
   .comments-honeypot {
     position: absolute !important;
     left: -10000px;
@@ -247,9 +314,10 @@ const { slug } = Astro.props;
 
   .comments-submit:disabled {
     opacity: 0.5;
-    cursor: progress;
+    cursor: not-allowed;
   }
 
+  .comments-hint,
   .comments-status {
     font-family: 'Anonymous Pro', monospace;
     font-size: 0.65rem;
@@ -278,24 +346,68 @@ const { slug } = Astro.props;
     const loading = section.querySelector<HTMLElement>('[data-comments-loading]')!;
     const emptyEl = section.querySelector<HTMLElement>('[data-comments-empty]')!;
     const errorEl = section.querySelector<HTMLElement>('[data-comments-error]')!;
+    const offlineEl = section.querySelector<HTMLElement>('[data-comments-offline]')!;
+    const closedEl = section.querySelector<HTMLElement>('[data-comments-closed]')!;
+    const successEl = section.querySelector<HTMLElement>('[data-comments-success]')!;
     const form = section.querySelector<HTMLFormElement>('[data-comments-form]')!;
     const submit = section.querySelector<HTMLButtonElement>('[data-comments-submit]')!;
     const status = section.querySelector<HTMLElement>('[data-comments-status]')!;
+    const hint = section.querySelector<HTMLElement>('[data-comments-hint]')!;
+    const authorInput = form.querySelector<HTMLInputElement>('input[name="author"]')!;
+    const bodyInput = form.querySelector<HTMLTextAreaElement>('textarea[name="body"]')!;
+    const retries = section.querySelectorAll<HTMLButtonElement>('[data-comments-retry]');
+
+    let posting = false;
+    let closed = false;
+    let loaded = false;
 
     const fmt = new Intl.DateTimeFormat(undefined, {
       dateStyle: 'medium',
       timeStyle: 'short',
     });
 
+    function hidePanels() {
+      emptyEl.hidden = true;
+      errorEl.hidden = true;
+      offlineEl.hidden = true;
+      closedEl.hidden = true;
+    }
+
+    function formReady() {
+      return authorInput.value.trim().length > 0 && bodyInput.value.trim().length > 0;
+    }
+
+    function syncForm() {
+      const locked = posting || closed || !navigator.onLine;
+      authorInput.disabled = closed;
+      bodyInput.disabled = closed;
+      submit.disabled = locked || !formReady();
+      hint.hidden = formReady() && !locked;
+      if (closed) {
+        hint.textContent = 'Comments are closed on this entry.';
+        hint.hidden = false;
+      } else if (!navigator.onLine) {
+        hint.textContent = 'Filing is paused while this device is offline.';
+        hint.hidden = false;
+      } else if (posting) {
+        hint.textContent =
+          'The note is being filed. The control stays closed until the archive answers.';
+        hint.hidden = false;
+      } else {
+        hint.textContent = 'Name and comment are required before a note can be filed.';
+      }
+    }
+
     function render(comments: Comment[], opts: { newId?: number } = {}) {
       list.replaceChildren();
+      hidePanels();
       if (comments.length === 0) {
         emptyEl.hidden = false;
         return;
       }
-      emptyEl.hidden = true;
       for (const c of comments) {
         const li = document.createElement('li');
+        li.dataset.id = String(c.id);
         if (opts.newId === c.id) li.classList.add('is-new');
         // created_at from D1 is "YYYY-MM-DD HH:MM:SS" UTC; treat as UTC.
         const iso = c.created_at.includes('T')
@@ -323,21 +435,51 @@ const { slug } = Astro.props;
     }
 
     async function load() {
+      section.setAttribute('aria-busy', 'true');
+      loading.hidden = false;
+      hidePanels();
+      list.replaceChildren();
+      successEl.hidden = true;
+
+      if (!navigator.onLine) {
+        loading.hidden = true;
+        offlineEl.hidden = false;
+        section.setAttribute('aria-busy', 'false');
+        syncForm();
+        return;
+      }
+
       try {
         const res = await fetch(`/api/posts/${slug}/comments`, {
           headers: { accept: 'application/json' },
         });
+        if (res.status === 400) {
+          closed = true;
+          loading.hidden = true;
+          closedEl.hidden = false;
+          section.setAttribute('aria-busy', 'false');
+          syncForm();
+          return;
+        }
         if (!res.ok) throw new Error(`server returned ${res.status}`);
         const data = (await res.json()) as { comments: Comment[] };
-        loading.remove();
+        loading.hidden = true;
+        loaded = true;
         render(data.comments);
-      } catch (err) {
-        loading.remove();
-        errorEl.hidden = false;
-        errorEl.textContent =
-          'Couldn’t load comments right now. The site is fine; the comments service may not be deployed yet, or you might be offline.';
+      } catch {
+        loading.hidden = true;
+        if (!navigator.onLine) offlineEl.hidden = false;
+        else errorEl.hidden = false;
+      } finally {
+        section.setAttribute('aria-busy', 'false');
+        syncForm();
       }
     }
+
+    form.addEventListener('input', () => {
+      successEl.hidden = true;
+      syncForm();
+    });
 
     form.addEventListener('submit', async (event) => {
       event.preventDefault();
@@ -350,12 +492,24 @@ const { slug } = Astro.props;
       if (!author || !body) {
         status.dataset.state = 'error';
         status.textContent = 'Name and comment are required.';
+        syncForm();
         return;
       }
 
-      submit.disabled = true;
+      if (!navigator.onLine) {
+        offlineEl.hidden = false;
+        status.dataset.state = 'error';
+        status.textContent = 'Filing is paused while this device is offline.';
+        syncForm();
+        return;
+      }
+
+      posting = true;
+      section.setAttribute('aria-busy', 'true');
+      syncForm();
       status.dataset.state = '';
-      status.textContent = 'Posting…';
+      status.textContent = 'Filing…';
+      successEl.hidden = true;
 
       try {
         const res = await fetch(`/api/posts/${slug}/comments`, {
@@ -376,12 +530,16 @@ const { slug } = Astro.props;
         if (data.pending) {
           status.dataset.state = 'success';
           status.textContent = 'Submitted — your comment is pending approval.';
+          successEl.hidden = false;
+          successEl.querySelector('.ui-state__title')!.textContent = 'Note held for review';
+          successEl.querySelector('.ui-state__body')!.textContent =
+            'The comment is pending approval. It appears on the page after it is cleared.';
         } else if (data.spam) {
           // Honeypot tripped. Pretend success; do nothing.
           status.dataset.state = 'success';
           status.textContent = 'Submitted.';
+          successEl.hidden = false;
         } else if (data.comment) {
-          // Append optimistically and clear the form.
           const current = Array.from(list.children).map((li): Comment => {
             const id = Number(li.getAttribute('data-id') ?? 0);
             return {
@@ -394,6 +552,7 @@ const { slug } = Astro.props;
           render([...current, data.comment], { newId: data.comment.id });
           status.dataset.state = 'success';
           status.textContent = 'Posted.';
+          successEl.hidden = false;
         }
         form.reset();
       } catch (err) {
@@ -401,12 +560,34 @@ const { slug } = Astro.props;
         status.textContent =
           err instanceof Error ? err.message : 'Something went wrong. Try again in a moment.';
       } finally {
-        submit.disabled = false;
+        posting = false;
+        section.setAttribute('aria-busy', 'false');
+        syncForm();
         // Turnstile tokens are single-use; reset so the next post gets a fresh one.
         (window as unknown as { turnstile?: { reset: () => void } }).turnstile?.reset();
       }
     });
 
-    load();
+    for (const button of Array.from(retries)) {
+      button.addEventListener('click', () => {
+        void load();
+      });
+    }
+
+    window.addEventListener('offline', () => {
+      syncForm();
+      if (!loaded) {
+        loading.hidden = true;
+        hidePanels();
+        offlineEl.hidden = false;
+      }
+    });
+    window.addEventListener('online', () => {
+      syncForm();
+      if (!loaded && !closed) void load();
+    });
+
+    syncForm();
+    void load();
   }
 </script>

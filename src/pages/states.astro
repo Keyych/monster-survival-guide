@@ -1,0 +1,136 @@
+---
+import FieldManual from '../layouts/FieldManual.astro';
+import StampRow from '../components/StampRow.astro';
+import DocMeta from '../components/DocMeta.astro';
+import DocTitle from '../components/DocTitle.astro';
+import UiState from '../components/UiState.astro';
+import '../styles/pages/states.css';
+---
+
+<FieldManual
+  title="Interface States"
+  description="Internal preview of the seven notebook interface states. Not for public distribution."
+  classification="monster survival guide  —  interface states  —  internal"
+  bottomBar="monster survival guide  ·  state specimens  ·  not for citation"
+  status="Preview"
+  noindex
+>
+  <StampRow red="Internal" faded="No Index" blue="Seven States" />
+  <DocMeta
+    rows={[
+      { label: 'DOCUMENT TYPE', value: 'Interface state specimens' },
+      { label: 'STATUS', value: 'Preview — excluded from sitemap and feeds' },
+      { label: 'SCOPE', value: 'Empty, loading, error, success, disabled, offline, skeleton' },
+    ]}
+  />
+  <DocTitle
+    subtitle="Each panel is the same component the live notebook uses. Review both paper colours before filing."
+  >
+    Interface<br />States
+  </DocTitle>
+
+  <div class="states-toolbar">
+    <p class="states-note">
+      These are working specimens, not decoration. The same panels appear on entry comments, the
+      index search, and the offline banner.
+    </p>
+    <div class="states-theme" role="group" aria-label="Paper colour">
+      <button type="button" data-theme-set="light" aria-pressed="true">Light paper</button>
+      <button type="button" data-theme-set="dark" aria-pressed="false">Dark paper</button>
+    </div>
+  </div>
+
+  <div class="states-grid" data-states-grid>
+    <UiState
+      kind="empty"
+      kicker="State · Empty"
+      title="No notes on this page"
+      body="The comment ledger for this entry is blank. A correction, a source, or a sighting worth filing can go in the form below."
+      status="Empty"
+      specimen
+    />
+    <UiState
+      kind="loading"
+      kicker="State · Loading"
+      title="Retrieving the ledger"
+      body="Comments are being pulled from the archive. The entry itself is already on the page."
+      status="Loading"
+      specimen
+    />
+    <UiState
+      kind="error"
+      kicker="State · Error"
+      title="Ledger unavailable"
+      body="The comments service did not answer. The entry is intact. Try the ledger again, or return later."
+      status="Error"
+      specimen
+    >
+      <button type="button" class="ui-state__action">Retry ledger</button>
+    </UiState>
+    <UiState
+      kind="success"
+      kicker="State · Success"
+      title="Note filed"
+      body="The comment is on the page. Corrections remain welcome. Keep the tone of a field report."
+      status="Filed"
+      specimen
+    />
+    <UiState
+      kind="disabled"
+      kicker="State · Disabled"
+      title="Filing paused"
+      body="The submit control stays closed until a name and a comment are both present, or while a note is already being filed."
+      status="Disabled"
+      specimen
+    >
+      <div class="states-disabled-demo">
+        <button type="button" disabled>Post comment</button>
+      </div>
+    </UiState>
+    <UiState
+      kind="offline"
+      kicker="State · Offline"
+      title="No connection"
+      body="This device is offline. Previously loaded pages remain readable. Comments cannot be filed until the connection returns."
+      status="Offline"
+      specimen
+    />
+    <UiState
+      kind="skeleton"
+      kicker="State · Skeleton"
+      title="Ledger placeholders"
+      body="Placeholder rows hold the shape of the comments while the archive answers."
+      status="Skeleton"
+      specimen
+    />
+  </div>
+</FieldManual>
+
+<script>
+  const root = document.documentElement;
+  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-set]'));
+
+  function applyTheme(theme: 'light' | 'dark') {
+    root.dataset.theme = theme;
+    for (const button of buttons) {
+      button.setAttribute('aria-pressed', String(button.dataset.themeSet === theme));
+    }
+  }
+
+  const stored = sessionStorage.getItem('msg-states-theme');
+  const preferred =
+    stored === 'light' || stored === 'dark'
+      ? stored
+      : window.matchMedia('(prefers-color-scheme: dark)').matches
+        ? 'dark'
+        : 'light';
+  applyTheme(preferred);
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const theme = button.dataset.themeSet === 'dark' ? 'dark' : 'light';
+      sessionStorage.setItem('msg-states-theme', theme);
+      applyTheme(theme);
+    });
+  }
+</script>

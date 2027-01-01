@@ -1,0 +1,89 @@
+/* Theme tokens for /states/. Shared rules live in field-manual.css. */
+:root {
+  --paper: #f0ead8;
+  --aged: #e4dcc8;
+  --ink: #1a1610;
+  --faded: #4a4030;
+  --stamp-red: #8b1a0a;
+  --stamp-blue: #1a3a6a;
+  --redact: #111108;
+  --margin: #6a5a3a;
+  --rule: rgba(26, 22, 16, 0.12);
+  --warn: #8b1a0a;
+}
+
+.states-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 0 0 28px;
+}
+
+.states-theme {
+  display: flex;
+  gap: 6px;
+}
+
+.states-theme button {
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--faded);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 6px 10px;
+  cursor: pointer;
+}
+
+.states-theme button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.states-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+}
+
+@media (min-width: 720px) {
+  .states-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .states-grid .ui-state--skeleton {
+    grid-column: 1 / -1;
+  }
+}
+
+.states-note {
+  font-family: 'Sorts Mill Goudy', Georgia, serif;
+  font-style: italic;
+  color: var(--faded);
+  margin: 0 0 22px;
+}
+
+.states-disabled-demo {
+  margin-top: 8px;
+}
+
+.states-disabled-demo button {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--paper);
+  background: var(--ink);
+  border: 1px solid var(--ink);
+  padding: 8px 18px;
+}
+
+.states-disabled-demo button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}

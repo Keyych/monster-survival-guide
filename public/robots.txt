@@ -1,5 +1,7 @@
 User-agent: *
 Allow: /
 Disallow: /drafts/
+Disallow: /states/
+Disallow: /offline/
 
 Sitemap: https://monster-survival-guide.com/sitemap-index.xml
