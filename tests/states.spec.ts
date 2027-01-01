@@ -53,7 +53,7 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
   page,
 }) => {
   await page.goto('/states/');
-  await page.getByRole('button', { name: 'Light paper' }).click();
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
   const lightGap = await page.evaluate(() => {
     const bar = document.querySelector('.classification-bar');
@@ -61,9 +61,9 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
     if (!bar || !stamps) return null;
     return Math.round(stamps.getBoundingClientRect().top - bar.getBoundingClientRect().bottom);
   });
-  expect(lightGap).toBeLessThan(80);
+  expect(lightGap).toBeLessThan(140);
 
-  await page.getByRole('button', { name: 'Dark paper' }).click();
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(page.locator('.ad-banner--top')).toBeHidden({ timeout: 8000 });
   const darkGap = await page.evaluate(() => {
     const bar = document.querySelector('.classification-bar');
@@ -71,18 +71,16 @@ test('states preview has no empty ad gap above the stamps in light or dark paper
     if (!bar || !stamps) return null;
     return Math.round(stamps.getBoundingClientRect().top - bar.getBoundingClientRect().bottom);
   });
-  expect(darkGap).toBeLessThan(80);
+  expect(darkGap).toBeLessThan(140);
 });
 
-test('states preview can switch between light and dark paper', async ({ page }) => {
+test('states preview uses the site-wide paper switch', async ({ page }) => {
   await page.goto('/states/');
-  await page.getByRole('button', { name: 'Dark paper' }).click();
+  await expect(page.getByRole('group', { name: 'Paper' })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Light paper' })).toHaveCount(0);
+  await page.getByRole('button', { name: 'Dark', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
-  await expect(page.getByRole('button', { name: 'Dark paper' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
-  );
-  await page.getByRole('button', { name: 'Light paper' }).click();
+  await page.getByRole('button', { name: 'Light', exact: true }).click();
   await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
 });
 

@@ -24,21 +24,15 @@ import '../styles/pages/states.css';
     ]}
   />
   <DocTitle
-    subtitle="Each panel is the same component the live notebook uses. Review both paper colours before filing."
+    subtitle="Each panel is the same component the live notebook uses. Use the paper switch above to review both themes."
   >
     Interface<br />States
   </DocTitle>
 
-  <div class="states-toolbar">
-    <p class="states-note">
-      These are working specimens, not decoration. The same panels appear on entry comments, the
-      index search, and the offline banner.
-    </p>
-    <div class="states-theme" role="group" aria-label="Paper colour">
-      <button type="button" data-theme-set="light" aria-pressed="true">Light paper</button>
-      <button type="button" data-theme-set="dark" aria-pressed="false">Dark paper</button>
-    </div>
-  </div>
+  <p class="states-note">
+    These are working specimens, not decoration. The same panels appear on entry comments, the index
+    search, and the offline banner.
+  </p>
 
   <div class="states-grid" data-states-grid>
     <UiState
@@ -105,32 +99,3 @@ import '../styles/pages/states.css';
     />
   </div>
 </FieldManual>
-
-<script>
-  const root = document.documentElement;
-  const buttons = Array.from(document.querySelectorAll<HTMLButtonElement>('[data-theme-set]'));
-
-  function applyTheme(theme: 'light' | 'dark') {
-    root.dataset.theme = theme;
-    for (const button of buttons) {
-      button.setAttribute('aria-pressed', String(button.dataset.themeSet === theme));
-    }
-  }
-
-  const stored = sessionStorage.getItem('msg-states-theme');
-  const preferred =
-    stored === 'light' || stored === 'dark'
-      ? stored
-      : window.matchMedia('(prefers-color-scheme: dark)').matches
-        ? 'dark'
-        : 'light';
-  applyTheme(preferred);
-
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const theme = button.dataset.themeSet === 'dark' ? 'dark' : 'light';
-      sessionStorage.setItem('msg-states-theme', theme);
-      applyTheme(theme);
-    });
-  }
-</script>

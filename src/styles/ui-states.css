@@ -223,28 +223,6 @@
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
 }
 
-/* Dark review theme. Specificity beats per-page :root palettes so a notebook
-   can be inspected in both modes without rewriting every page stylesheet. */
-html[data-theme='dark'] {
-  --paper: #1a1610;
-  --aged: #241e16;
-  --ink: #ece3cf;
-  --faded: #cbbfa3;
-  --margin: #b3a484;
-  --rule: rgba(236, 227, 207, 0.16);
-  --warn: #e07060;
-  --stamp-red: #e07060;
-  --stamp-blue: #8aa4d4;
-  --redact: #0c0a08;
-  --bar-text: #ece3cf;
-  --accent: #d4c4a0;
-  --highlight: #d4c4a0;
-}
-
-html[data-theme='dark'] body {
-  background-color: #0c0906;
-}
-
 html[data-theme='dark'] .ui-skeleton__bar {
   background: color-mix(in srgb, var(--ink) 22%, var(--paper));
 }

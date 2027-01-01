@@ -1,8 +1,11 @@
 ---
 import '../styles/field-manual.css';
 import '../styles/ui-states.css';
+import '../styles/theme.css';
 import NotebookMotion from '../components/NotebookMotion.astro';
 import OfflineBanner from '../components/OfflineBanner.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 
 // Self-hosted fonts via @fontsource — no Google Fonts CDN, no preconnect needed.
 import '@fontsource/rajdhani/400.css';
@@ -84,6 +87,7 @@ const jsonLd = article
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <ThemeScript />
     <NotebookMotion />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
@@ -137,6 +141,7 @@ const jsonLd = article
       <AdBanner slot="3396217818" position="top" />
 
       <main id="main-content" class="doc-inner" tabindex="-1">
+        <ThemeToggle />
         <slot />
 
         <footer class="sign-off-block">

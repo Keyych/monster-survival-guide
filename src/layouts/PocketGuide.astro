@@ -4,7 +4,10 @@ import { site } from '../config/site.ts';
 import { recordLabels } from '../lib/entry-sections.ts';
 import InkIllustration from '../components/InkIllustration.astro';
 import NotebookMotion from '../components/NotebookMotion.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import ThemeToggle from '../components/ThemeToggle.astro';
 import '../styles/field-manual.css';
+import '../styles/theme.css';
 import '@fontsource/sorts-mill-goudy/400.css';
 import '@fontsource/anonymous-pro/400.css';
 
@@ -22,6 +25,7 @@ const entryUrl = new URL(entryPath, site.url).href;
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <ThemeScript />
     <NotebookMotion />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{isDraft ? 'DRAFT — ' : ''}{data.title} — Six Rules Pocket Guide</title>
@@ -54,6 +58,7 @@ const entryUrl = new URL(entryPath, site.url).href;
         <nav class="print-toolbar" aria-label="Pocket guide actions">
           <a href={`${entryPath}#six-rules`}>← Back to the entry</a>
           <button type="button" data-print>Print / Save PDF</button>
+          <ThemeToggle />
           <p>A5 portrait · Print at 100% · Disable browser headers and footers</p>
         </nav>
         <main class="pocket-sheet" id="pocket-sheet" tabindex="-1">
@@ -140,7 +145,7 @@ const entryUrl = new URL(entryPath, site.url).href;
   }
   body {
     margin: 0;
-    color: #25221c;
+    color: var(--ink);
     font-family: 'Sorts Mill Goudy', Georgia, serif;
   }
   .print-toolbar {
@@ -159,12 +164,12 @@ const entryUrl = new URL(entryPath, site.url).href;
     color: inherit;
     text-underline-offset: 3px;
   }
-  button {
+  button[data-print] {
     font: inherit;
     padding: 12px 18px;
-    border: 1px solid #25221c;
-    background: #25221c;
-    color: #f6f1e6;
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--paper);
     cursor: pointer;
   }
   .print-toolbar p {
@@ -183,7 +188,7 @@ const entryUrl = new URL(entryPath, site.url).href;
     grid-template-columns: 1fr 130px;
     gap: 20px;
     align-items: center;
-    border-bottom: 2px solid #25221c;
+    border-bottom: 2px solid var(--ink);
     padding-bottom: 16px;
   }
   .eyebrow,
@@ -210,7 +215,7 @@ const entryUrl = new URL(entryPath, site.url).href;
   }
   .record {
     margin: 0;
-    color: #585247;
+    color: var(--faded);
   }
   figure {
     margin: 0;
@@ -229,7 +234,7 @@ const entryUrl = new URL(entryPath, site.url).href;
     display: flex;
     gap: 16px;
     padding: 15px 0;
-    border-bottom: 1px solid #c7bfae;
+    border-bottom: 1px solid var(--rule);
     break-inside: avoid;
   }
   .pocket-rules li:last-child {
@@ -237,7 +242,7 @@ const entryUrl = new URL(entryPath, site.url).href;
   }
   .rule-number {
     font-size: 28px;
-    color: #704534;
+    color: var(--warn);
     min-width: 31px;
     line-height: 1.15;
   }
@@ -253,7 +258,7 @@ const entryUrl = new URL(entryPath, site.url).href;
     margin: 0;
   }
   footer {
-    border-top: 2px solid #25221c;
+    border-top: 2px solid var(--ink);
     padding-top: 14px;
     font:
       10px/1.5 'Anonymous Pro',

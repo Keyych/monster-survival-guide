@@ -1,0 +1,26 @@
+---
+/**
+ * Apply the stored theme before first paint. Keep this inline and in <head>
+ * so a saved dark choice never flashes the light notebook first.
+ */
+---
+
+<script is:inline>
+  (function () {
+    var KEY = 'msg-theme';
+    var root = document.documentElement;
+    function resolve(pref) {
+      if (pref === 'light' || pref === 'dark') return pref;
+      return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+    }
+    var pref = 'system';
+    try {
+      var stored = localStorage.getItem(KEY);
+      if (stored === 'light' || stored === 'dark' || stored === 'system') pref = stored;
+    } catch (e) {}
+    var theme = resolve(pref);
+    root.setAttribute('data-theme', theme);
+    root.setAttribute('data-theme-pref', pref);
+    root.style.colorScheme = theme;
+  })();
+</script>
