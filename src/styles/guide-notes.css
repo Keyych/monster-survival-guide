@@ -14,11 +14,11 @@
 }
 
 .guide-notes__tab {
-  --guide-tab-fill: #f3ead4;
-  --guide-tab-ink: #1a1610;
-  --guide-tab-edge: #2a2418;
-  --guide-tab-hover: #fff6e4;
-  --guide-tab-hover-ink: #8b1a0a;
+  --guide-tab-fill: #6e1411;
+  --guide-tab-ink: #f3ead4;
+  --guide-tab-edge: #d4af37;
+  --guide-tab-hover: #9a2214;
+  --guide-tab-hover-ink: #f0d78c;
   position: relative;
   z-index: 2;
   width: 34px;
@@ -43,11 +43,12 @@
   width: 100%;
   height: 100%;
   padding-top: 12px;
-  border: 1px solid var(--guide-tab-edge);
+  border: 2px solid var(--guide-tab-edge);
   border-top: 0;
   background: var(--guide-tab-fill);
   color: inherit;
-  filter: drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.35));
+  filter: drop-shadow(0 0 0.8px #d4af37) drop-shadow(0 0 0.8px #d4af37)
+    drop-shadow(1px 2px 0 rgba(0, 0, 0, 0.35));
   clip-path: polygon(0 0, 100% 0, 100% 78%, 50% 100%, 0 78%);
 }
 
@@ -59,19 +60,12 @@
 .guide-notes__tab:focus-visible {
   outline: 2px solid #1a1610;
   outline-offset: 3px;
-  box-shadow: 0 0 0 6px #f4efe0;
+  box-shadow: 0 0 0 6px #d4af37;
 }
 
 .guide-notes__tab[aria-expanded='true'] span,
 .guide-notes__tab[aria-expanded='true']:hover span {
-  background: var(--guide-tab-ink);
-  color: var(--guide-tab-fill);
-  border-color: var(--guide-tab-fill);
-}
-
-html[data-theme='dark'] .guide-notes__tab[aria-expanded='true'] span,
-html[data-theme='dark'] .guide-notes__tab[aria-expanded='true']:hover span {
-  background: var(--guide-tab-fill);
+  background: #5c0e0c;
   color: var(--guide-tab-ink);
   border-color: var(--guide-tab-edge);
 }
@@ -207,15 +201,6 @@ html[data-theme='dark'] .guide-notes__tab[aria-expanded='true']:hover span {
     opacity: 0;
     pointer-events: none;
     transform: translateY(-10px) scaleY(0.96);
-  }
-}
-
-@media (prefers-color-scheme: dark) {
-  html:not([data-theme]) .guide-notes__tab[aria-expanded='true'] span,
-  html:not([data-theme]) .guide-notes__tab[aria-expanded='true']:hover span {
-    background: var(--guide-tab-fill);
-    color: var(--guide-tab-ink);
-    border-color: var(--guide-tab-edge);
   }
 }
 
