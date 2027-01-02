@@ -44,7 +44,8 @@ export default defineConfig({
       // /drafts/* is the internal editorial preview tree — not for public
       // crawl. It is also removed from production builds altogether (see
       // withholdDrafts above); this filter covers a build that keeps it.
-      filter: (page) => !page.includes('/drafts/'),
+      filter: (page) =>
+        !page.includes('/drafts/') && !page.includes('/states/') && !page.includes('/offline/'),
     }),
     withholdDrafts(),
   ],

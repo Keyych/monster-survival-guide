@@ -1,0 +1,76 @@
+---
+/**
+ * Compact paper switch used inside the notebook bookmark.
+ * Light, dark, or match the device. The choice is stored in localStorage.
+ */
+---
+
+<div class="theme-toggle" data-theme-toggle>
+  <span class="theme-toggle__label" id="theme-toggle-label">Paper</span>
+  <div class="theme-toggle__group" role="group" aria-labelledby="theme-toggle-label">
+    <button type="button" data-theme-pref="light" aria-pressed="false">Light</button>
+    <button type="button" data-theme-pref="dark" aria-pressed="false">Dark</button>
+    <button type="button" data-theme-pref="system" aria-pressed="true">Device</button>
+  </div>
+</div>
+
+<script>
+  const KEY = 'msg-theme';
+  const root = document.documentElement;
+  const media = window.matchMedia('(prefers-color-scheme: dark)');
+
+  function readPref(): 'light' | 'dark' | 'system' {
+    try {
+      const stored = localStorage.getItem(KEY);
+      if (stored === 'light' || stored === 'dark' || stored === 'system') return stored;
+    } catch {
+      /* Private mode can block storage; fall back to the device. */
+    }
+    return 'system';
+  }
+
+  function resolve(pref: 'light' | 'dark' | 'system'): 'light' | 'dark' {
+    if (pref === 'light' || pref === 'dark') return pref;
+    return media.matches ? 'dark' : 'light';
+  }
+
+  function apply(pref: 'light' | 'dark' | 'system') {
+    const theme = resolve(pref);
+    root.dataset.theme = theme;
+    root.dataset.themePref = pref;
+    root.style.colorScheme = theme;
+    const meta = document.querySelector('meta[name="theme-color"]');
+    if (meta) meta.setAttribute('content', theme === 'dark' ? '#0c0906' : '#1a1610');
+    for (const button of Array.from(
+      document.querySelectorAll<HTMLButtonElement>('[data-theme-pref]'),
+    )) {
+      button.setAttribute('aria-pressed', String(button.dataset.themePref === pref));
+    }
+    const turnstile = document.querySelector<HTMLElement>('.cf-turnstile');
+    if (turnstile) turnstile.dataset.theme = theme;
+  }
+
+  function setPref(pref: 'light' | 'dark' | 'system') {
+    try {
+      localStorage.setItem(KEY, pref);
+    } catch {
+      /* Choice still applies for this page even if it cannot be stored. */
+    }
+    apply(pref);
+  }
+
+  apply(readPref());
+
+  for (const button of Array.from(
+    document.querySelectorAll<HTMLButtonElement>('[data-theme-pref]'),
+  )) {
+    button.addEventListener('click', () => {
+      const pref = button.dataset.themePref;
+      if (pref === 'light' || pref === 'dark' || pref === 'system') setPref(pref);
+    });
+  }
+
+  media.addEventListener('change', () => {
+    if (readPref() === 'system') apply('system');
+  });
+</script>

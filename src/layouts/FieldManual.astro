@@ -1,6 +1,11 @@
 ---
 import '../styles/field-manual.css';
+import '../styles/ui-states.css';
+import '../styles/theme.css';
 import NotebookMotion from '../components/NotebookMotion.astro';
+import OfflineBanner from '../components/OfflineBanner.astro';
+import ThemeScript from '../components/ThemeScript.astro';
+import GuideNotes from '../components/GuideNotes.astro';
 
 // Self-hosted fonts via @fontsource — no Google Fonts CDN, no preconnect needed.
 import '@fontsource/rajdhani/400.css';
@@ -82,6 +87,7 @@ const jsonLd = article
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+    <ThemeScript />
     <NotebookMotion />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{fullTitle}</title>
@@ -126,7 +132,9 @@ const jsonLd = article
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
+    <OfflineBanner />
     <div class:list={['document', variant && `document--${variant}`]} data-notebook-page>
+      <GuideNotes />
       <div class="classification-bar" aria-hidden="true">
         ◆ &nbsp; <Fragment set:html={classification} /> &nbsp; ◆
       </div>

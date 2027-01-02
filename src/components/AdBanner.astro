@@ -20,7 +20,11 @@ const { slot, position = 'top' } = Astro.props;
 const client = 'ca-pub-8050001391076027';
 ---
 
-<aside class:list={['ad-banner', `ad-banner--${position}`]} aria-label="Advertisement">
+<aside
+  class:list={['ad-banner', `ad-banner--${position}`]}
+  aria-label="Advertisement"
+  data-ad-banner
+>
   <span class="ad-banner__label" aria-hidden="true">◆ &nbsp;Advertisement&nbsp; ◆</span>
   <ins
     class="adsbygoogle"
@@ -75,3 +79,19 @@ const client = 'ca-pub-8050001391076027';
     }
   }
 </style>
+
+<script>
+  // AdSense sometimes leaves a slot without data-ad-status, which keeps a
+  // tall empty paper gap on the notebook. If no fill arrives, collapse it.
+  const COLLAPSE_MS = 2500;
+  for (const banner of Array.from(document.querySelectorAll<HTMLElement>('[data-ad-banner]'))) {
+    const ins = banner.querySelector('ins.adsbygoogle');
+    if (!ins) continue;
+    window.setTimeout(() => {
+      const status = ins.getAttribute('data-ad-status');
+      if (status !== 'filled' && status !== 'unfill-optimized') {
+        ins.setAttribute('data-ad-status', 'unfilled');
+      }
+    }, COLLAPSE_MS);
+  }
+</script>

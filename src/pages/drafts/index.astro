@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FieldManual from '../../layouts/FieldManual.astro';
 import InkIllustration from '../../components/InkIllustration.astro';
+import UiState from '../../components/UiState.astro';
 import { recordLabels } from '../../lib/entry-sections.ts';
 import '../../styles/pages/entries.css';
 
@@ -59,7 +60,15 @@ const drafts = (await getCollection('monsters', ({ data }) => data.status === 'd
       {drafts.length} drafts
     </p>
   </div>
-  <p class="filter-empty" data-draft-empty hidden>No draft entries match this search.</p>
+  <div data-draft-empty hidden>
+    <UiState
+      kind="empty"
+      kicker="State · Empty"
+      title="No unfinished notes match"
+      body="The draft cabinet has no file for that search. Clear the query, or try a shorter name."
+      status="Empty"
+    />
+  </div>
   <h2 class="visually-hidden">All draft entries</h2>
   <div class="entry-list">
     {
