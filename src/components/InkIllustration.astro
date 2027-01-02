@@ -17,10 +17,20 @@ const images = import.meta.glob<{ default: ImageMetadata }>('../assets/illustrat
   eager: true,
 });
 const bundled = src.startsWith('/illustrations/') ? images[`../assets${src}`]?.default : undefined;
+// Owner-supplied ChatGPT drawings land at src/assets/illustrations/<slug>.png.
+// Until that file exists, keep the slot and do not request a missing image.
+const awaitingArt = src.startsWith('/illustrations/') && !bundled;
 ---
 
 {
-  bundled ? (
+  awaitingArt ? (
+    <div
+      class="art-pending"
+      role="img"
+      aria-label={alt || 'Illustration slot awaiting artwork'}
+      style={`width:${width}px;max-width:100%;aspect-ratio:1`}
+    />
+  ) : bundled ? (
     <Image
       src={bundled}
       alt={alt}

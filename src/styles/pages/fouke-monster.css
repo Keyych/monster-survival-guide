@@ -1,0 +1,14 @@
+/* Theme tokens for /fouke-monster. Shared rules live in field-manual.css. */
+:root {
+  --paper: #e7e0d0;
+  --aged: #d8cfbc;
+  --ink: #1a1610;
+  --faded: #5a4a38;
+  --stamp-red: #7a2418;
+  --stamp-blue: #2c3a28;
+  --accent: #6a4020;
+  --redact: #120e0a;
+  --margin: #6a5232;
+  --rule: rgba(26, 22, 16, 0.1);
+  --warn: #7a2418;
+}

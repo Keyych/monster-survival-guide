@@ -1,0 +1,14 @@
+/* Theme tokens for /popobawa. Shared rules live in field-manual.css. */
+:root {
+  --paper: #e6e0d4;
+  --aged: #d4ccbe;
+  --ink: #161410;
+  --faded: #52483c;
+  --stamp-red: #6e1e28;
+  --stamp-blue: #243040;
+  --accent: #5a3040;
+  --redact: #100e0c;
+  --margin: #5a4a3c;
+  --rule: rgba(22, 20, 16, 0.11);
+  --warn: #6e1e28;
+}

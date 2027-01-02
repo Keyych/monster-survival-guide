@@ -36,12 +36,16 @@ test('each entry has working contents, an illustration, and the same six rules i
       await page.goto(`/${slug}/`, { waitUntil: 'domcontentloaded' });
       await expect(page.locator('h1')).toHaveCount(1);
       await expect(page.locator('.entry-reading-time')).toBeVisible();
-      await expect(page.locator('.creature-study img')).toHaveJSProperty('complete', true);
-      expect(
-        await page
-          .locator('.creature-study img')
-          .evaluate((img: HTMLImageElement) => img.naturalWidth),
-      ).toBeGreaterThan(0);
+      const studyImg = page.locator('.creature-study img');
+      const pendingArt = page.locator('.creature-study .art-pending');
+      if ((await studyImg.count()) > 0) {
+        await expect(studyImg).toHaveJSProperty('complete', true);
+        expect(
+          await studyImg.evaluate((img: HTMLImageElement) => img.naturalWidth),
+        ).toBeGreaterThan(0);
+      } else {
+        await expect(pendingArt).toBeVisible();
+      }
       const targets = await page
         .locator('[data-contents-link]')
         .evaluateAll((links) => links.map((link) => (link as HTMLAnchorElement).hash));

@@ -160,7 +160,10 @@ Those addresses render on `/about/` and `/terms/`.
    Change the MDX import from `_draft.css` to `<slug>.css`.
 3. Keep `src/assets/illustrations/<slug>.png` and
    `illustration.src: /illustrations/<slug>.png`. Follow the illustration
-   rules below.
+   rules below. New monster drawings are supplied by the owner from ChatGPT.
+   Do not generate or source that artwork in an agent session. If the PNG is
+   not in the repo yet, leave the illustration frontmatter in place;
+   `InkIllustration` renders an empty art slot until the file arrives.
 4. Point Six Rules at the published pocket guide:
    `pocketHref="/pocket/<slug>/"`. Drafts use `/drafts/<slug>/pocket/`.
 5. Add the slug to `ALLOWED_SLUGS` in
@@ -234,6 +237,30 @@ earn their place, corrections welcomed. Encounter verdicts are
 `draft`. `recordKind` is `reported`, `folklore`, or `constructed`.
 Wikipedia is not used as a citation of record (see README rejected
 directions).
+
+### Encounter sourcing rule
+
+The owner set this rule on 2027-01-02. Apply it to every new entry.
+
+- Cite at least two distinct documented encounters reported by real people:
+  named witnesses, or identifiable first-hand accounts in newspapers, police
+  or court records, ship logs, folklore archives, or archived first-person
+  posts. Give the date, place, and witness as recorded.
+- Every encounter must have happened and been published before 2020. Cite
+  sources published before 2020. For web posts, use an archived copy.
+  Prefer primary or contemporaneous sources. Use Wikipedia only to find
+  sources, never as the citation. Prefer sources from the cultures whose
+  traditions are described.
+- Open and verify every source. Never invent names, dates, quotes, details,
+  citations, or URLs. If a detail cannot be verified, leave it out. If a
+  monster lacks two verifiable encounters, choose another. Skip known
+  hoaxes and creepypasta.
+- Present encounters as what witnesses reported, not as proven fact, and
+  note significant disputes or explanations. Do not invent sensory details,
+  dialogue, weaknesses, or behaviours. Where the template expects something
+  the record does not support, draw only on documented tradition or say
+  plainly that none is recorded. Base the cold open on a documented
+  encounter. Paraphrase; keep quotes short.
 
 Design is one notebook column on a dark walnut surround:
 

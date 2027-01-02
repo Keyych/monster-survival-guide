@@ -377,7 +377,8 @@
   margin: 10px 8px;
   text-align: center;
 }
-.index-study img {
+.index-study img,
+.index-study .art-pending {
   display: block;
   width: 140px;
   height: 140px;

@@ -96,6 +96,13 @@
   aspect-ratio: 1;
   object-fit: contain;
 }
+.art-pending {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  border: 1px dashed color-mix(in srgb, var(--ink) 28%, transparent);
+  background: transparent;
+}
 .entry-danger {
   color: var(--warn);
   font:

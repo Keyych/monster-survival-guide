@@ -1,0 +1,14 @@
+/* Theme tokens for /orang-pendek. Shared rules live in field-manual.css. */
+:root {
+  --paper: #e4e6d8;
+  --aged: #d0d4c0;
+  --ink: #141810;
+  --faded: #3e4a36;
+  --stamp-red: #6e3218;
+  --stamp-blue: #243828;
+  --accent: #4a6230;
+  --redact: #0c100a;
+  --margin: #4a5a38;
+  --rule: rgba(20, 24, 16, 0.12);
+  --warn: #6e3218;
+}

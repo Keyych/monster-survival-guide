@@ -1,0 +1,14 @@
+/* Theme tokens for /cadborosaurus. Shared rules live in field-manual.css. */
+:root {
+  --paper: #e2e6e4;
+  --aged: #cfd6d4;
+  --ink: #101618;
+  --faded: #3a484c;
+  --stamp-red: #1e4a52;
+  --stamp-blue: #1a3840;
+  --accent: #2a5a62;
+  --redact: #0a1012;
+  --margin: #3a5054;
+  --rule: rgba(16, 22, 24, 0.12);
+  --warn: #1e4a52;
+}
