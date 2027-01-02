@@ -242,25 +242,28 @@ directions).
 
 The owner set this rule on 2027-01-02. Apply it to every new entry.
 
-- Cite at least two distinct documented encounters reported by real people:
-  named witnesses, or identifiable first-hand accounts in newspapers, police
-  or court records, ship logs, folklore archives, or archived first-person
+- Prefer two distinct documented pre-2020 encounters with witnesses: named
+  witnesses, or identifiable first-hand accounts in newspapers, police or
+  court records, ship logs, folklore archives, or archived first-person
   posts. Give the date, place, and witness as recorded.
-- Every encounter must have happened and been published before 2020. Cite
-  sources published before 2020. For web posts, use an archived copy.
-  Prefer primary or contemporaneous sources. Use Wikipedia only to find
-  sources, never as the citation. Prefer sources from the cultures whose
-  traditions are described.
+- When those witnessed encounters run out, folklore accounts recorded
+  before 2020 are also allowed, even without named witnesses, as long as
+  they are cited and presented as recorded folklore.
+- Every encounter or folklore account must have been recorded and published
+  before 2020. Cite sources published before 2020. For web posts, use an
+  archived copy. Prefer primary or contemporaneous sources. Use Wikipedia
+  only to find sources, never as the citation. Prefer sources from the
+  cultures whose traditions are described.
 - Open and verify every source. Never invent names, dates, quotes, details,
-  citations, or URLs. If a detail cannot be verified, leave it out. If a
-  monster lacks two verifiable encounters, choose another. Skip known
-  hoaxes and creepypasta.
-- Present encounters as what witnesses reported, not as proven fact, and
-  note significant disputes or explanations. Do not invent sensory details,
-  dialogue, weaknesses, or behaviours. Where the template expects something
-  the record does not support, draw only on documented tradition or say
-  plainly that none is recorded. Base the cold open on a documented
-  encounter. Paraphrase; keep quotes short.
+  citations, or URLs. If a detail cannot be verified, leave it out. Skip
+  known hoaxes and creepypasta.
+- Present witnessed encounters as what witnesses reported, and folklore as
+  recorded folklore, not as proven fact. Note significant disputes or
+  explanations. Do not invent sensory details, dialogue, weaknesses, or
+  behaviours. Where the template expects something the record does not
+  support, draw only on documented tradition or say plainly that none is
+  recorded. Base the cold open on a documented encounter or a recorded
+  folklore account. Paraphrase; keep quotes short.
 
 Design is one notebook column on a dark walnut surround:
 
