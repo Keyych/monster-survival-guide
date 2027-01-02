@@ -249,21 +249,29 @@ The owner set this rule on 2027-01-02. Apply it to every new entry.
 - When those witnessed encounters run out, folklore accounts recorded
   before 2020 are also allowed, even without named witnesses, as long as
   they are cited and presented as recorded folklore.
-- Every encounter or folklore account must have been recorded and published
-  before 2020. Cite sources published before 2020. For web posts, use an
-  archived copy. Prefer primary or contemporaneous sources. Use Wikipedia
-  only to find sources, never as the citation. Prefer sources from the
-  cultures whose traditions are described.
+- First-person accounts posted before 2020 on forums and similar sites are
+  valid sources, including Reddit, 4chan archives, paranormal forums, and
+  sighting databases. Cite each with a link and, where possible, an
+  archived copy. Fiction-origin monsters and creepypasta are not excluded
+  for that origin alone.
+- Every encounter, folklore account, or forum post must have been recorded
+  and published before 2020. Cite sources published before 2020. Prefer
+  primary or contemporaneous sources. Use Wikipedia only to find sources,
+  never as the citation. Prefer sources from the cultures whose traditions
+  are described.
 - Open and verify every source. Never invent names, dates, quotes, details,
-  citations, or URLs. If a detail cannot be verified, leave it out. Skip
-  known hoaxes and creepypasta.
-- Present witnessed encounters as what witnesses reported, and folklore as
-  recorded folklore, not as proven fact. Note significant disputes or
+  citations, URLs, posts, or forum accounts. If a detail cannot be
+  verified, leave it out.
+- When a monster is known to have originated as fiction or a hoax, say so
+  in its origins section and present the posts as accounts people shared,
+  not as proven fact. Present witnessed encounters as what witnesses
+  reported, and folklore as recorded folklore. Note significant disputes or
   explanations. Do not invent sensory details, dialogue, weaknesses, or
   behaviours. Where the template expects something the record does not
   support, draw only on documented tradition or say plainly that none is
-  recorded. Base the cold open on a documented encounter or a recorded
-  folklore account. Paraphrase; keep quotes short.
+  recorded. Base the cold open on a documented encounter, a recorded
+  folklore account, or a cited pre-2020 post. Paraphrase; keep quotes
+  short.
 
 Design is one notebook column on a dark walnut surround:
 
