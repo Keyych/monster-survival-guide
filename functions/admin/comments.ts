@@ -6,6 +6,16 @@
  * / Delete actions. State-changing actions are same-origin POSTs; the SameSite
  * =Lax auth cookie is not sent on cross-site POSTs, which blocks CSRF.
  *
+ * Two things keep the password from being the only defence:
+ *
+ *   - Wrong passwords are counted per address (MAX_TRIES per TRY_WINDOW_MS) in
+ *     the comments database, and further attempts are refused until the window
+ *     turns over. Without this the login took unlimited guesses.
+ *   - The session cookie carries its own expiry inside the signature. It used
+ *     to be one fixed value, the same for every login for ever, so a copy of
+ *     the cookie kept working after the browser had dropped it; Max-Age is only
+ *     a request to the browser. Changing ADMIN_SECRET still ends every session.
+ *
  * Unlisted + noindex. Access it directly at /admin/comments.
  */
 
@@ -26,6 +36,9 @@ interface Row {
 
 const COOKIE = 'msg_admin';
 const MAX_AGE = 60 * 60 * 12; // 12 hours
+/** Wrong passwords allowed from one address before the login is refused. */
+const MAX_TRIES = 5;
+const TRY_WINDOW_MS = 15 * 60 * 1000;
 const NOINDEX = 'noindex, nofollow, noarchive';
 
 async function hmacHex(secret: string, data: string): Promise<string> {
@@ -175,17 +188,73 @@ ${section('Live', live)}
 </div></body></html>`;
 }
 
-function authed(request: Request, token: string): boolean {
+/** A session is `<expiry>.<signature of that expiry>`, so the server can tell
+ *  an old cookie from a live one without keeping a list of sessions. */
+async function newSession(secret: string): Promise<string> {
+  const exp = Date.now() + MAX_AGE * 1000;
+  return `${exp}.${await hmacHex(secret, `admin-v2:${exp}`)}`;
+}
+
+async function authed(request: Request, secret: string): Promise<boolean> {
   const c = readCookie(request, COOKIE);
-  return c !== null && timingSafeEqual(c, token);
+  if (c === null) return false;
+  const [exp, sig, ...rest] = c.split('.');
+  if (!exp || !sig || rest.length > 0 || !/^\d{13}$/.test(exp)) return false;
+  // The signature is checked before the date is believed.
+  if (!timingSafeEqual(sig, await hmacHex(secret, `admin-v2:${exp}`))) return false;
+  return Number(exp) > Date.now();
+}
+
+/** Which bucket a login attempt counts against: one address, one window. The
+ *  address is keyed with the secret so the table never holds a raw IP. Only
+ *  Cloudflare's own header is trusted; anything else a client can write. */
+async function tryBucket(request: Request, secret: string): Promise<{ k: string; ends: number }> {
+  const ip = request.headers.get('cf-connecting-ip') ?? 'unknown';
+  const window = Math.floor(Date.now() / TRY_WINDOW_MS);
+  return {
+    k: `${await hmacHex(secret, `login:${ip}`)}:${window}`,
+    ends: (window + 1) * TRY_WINDOW_MS,
+  };
+}
+
+/** The table makes itself, so there is no migration to forget before the
+ *  limit works. migrations/0002_admin_logins.sql records the same shape. */
+async function readyTries(db: D1Database): Promise<void> {
+  await db
+    .prepare(
+      `CREATE TABLE IF NOT EXISTS admin_logins (
+         k   TEXT PRIMARY KEY,
+         n   INTEGER NOT NULL,
+         exp INTEGER NOT NULL
+       )`,
+    )
+    .run();
+}
+
+async function triesSoFar(db: D1Database, k: string): Promise<number> {
+  const row = await db
+    .prepare(`SELECT n FROM admin_logins WHERE k = ?`)
+    .bind(k)
+    .first<{ n: number }>();
+  return row?.n ?? 0;
+}
+
+async function countTry(db: D1Database, k: string, ends: number): Promise<void> {
+  await db
+    .prepare(
+      `INSERT INTO admin_logins (k, n, exp) VALUES (?1, 1, ?2)
+       ON CONFLICT(k) DO UPDATE SET n = n + 1`,
+    )
+    .bind(k, ends)
+    .run();
+  await db.prepare(`DELETE FROM admin_logins WHERE exp < ?`).bind(Date.now()).run();
 }
 
 export const onRequestGet: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.ADMIN_PASSWORD || !env.ADMIN_SECRET) {
     return htmlResponse(loginPage('Moderation is not configured.'), 503);
   }
-  const token = await hmacHex(env.ADMIN_SECRET, 'admin-v1');
-  if (!authed(request, token)) return htmlResponse(loginPage(), 401);
+  if (!(await authed(request, env.ADMIN_SECRET))) return htmlResponse(loginPage(), 401);
   return htmlResponse(await listPage(env));
 };
 
@@ -193,8 +262,6 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   if (!env.ADMIN_PASSWORD || !env.ADMIN_SECRET) {
     return htmlResponse(loginPage('Moderation is not configured.'), 503);
   }
-  const token = await hmacHex(env.ADMIN_SECRET, 'admin-v1');
-
   let form: FormData;
   try {
     form = await request.formData();
@@ -205,6 +272,26 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
   // Login attempt.
   const password = form.get('password');
   if (typeof password === 'string') {
+    // Counted before the password is looked at. If the count cannot be read,
+    // the login is refused: a limit that lets everyone through when it breaks
+    // is the unlimited login this replaced.
+    let bucket: { k: string; ends: number };
+    try {
+      bucket = await tryBucket(request, env.ADMIN_SECRET);
+      await readyTries(env.COMMENTS_DB);
+      if ((await triesSoFar(env.COMMENTS_DB, bucket.k)) >= MAX_TRIES) {
+        const mins = Math.max(1, Math.ceil((bucket.ends - Date.now()) / 60000));
+        const res = htmlResponse(
+          loginPage(`Too many attempts. Try again in ${mins} minute${mins === 1 ? '' : 's'}.`),
+          429,
+        );
+        res.headers.set('retry-after', String(mins * 60));
+        return res;
+      }
+    } catch {
+      return htmlResponse(loginPage('Sign-in is unavailable right now. Try again shortly.'), 503);
+    }
+
     const [a, b] = await Promise.all([
       hmacHex(env.ADMIN_SECRET, password),
       hmacHex(env.ADMIN_SECRET, env.ADMIN_PASSWORD),
@@ -215,15 +302,20 @@ export const onRequestPost: PagesFunction<Env> = async ({ request, env }) => {
         headers: {
           location: '/admin/comments',
           'cache-control': 'no-store, private',
-          'set-cookie': `${COOKIE}=${token}; Path=/admin; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
+          'set-cookie': `${COOKIE}=${await newSession(env.ADMIN_SECRET)}; Path=/admin; Max-Age=${MAX_AGE}; HttpOnly; Secure; SameSite=Lax`,
         },
       });
+    }
+    try {
+      await countTry(env.COMMENTS_DB, bucket.k, bucket.ends);
+    } catch {
+      // The attempt is still refused below; it only goes uncounted.
     }
     return htmlResponse(loginPage('Incorrect password.'), 401);
   }
 
   // Everything else requires a valid session.
-  if (!authed(request, token)) return htmlResponse(loginPage(), 401);
+  if (!(await authed(request, env.ADMIN_SECRET))) return htmlResponse(loginPage(), 401);
 
   const action = String(form.get('action') ?? '');
 
