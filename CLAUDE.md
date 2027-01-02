@@ -4,6 +4,12 @@ Claude Code reads this file automatically. The project notes live in
 [`AGENTS.md`](AGENTS.md). Read that file in full before changing the site.
 If this file and `AGENTS.md` disagree, follow `AGENTS.md`.
 
+UI states, the `/states/` preview, offline handling, ad-slot collapse, the
+notebook bookmark, and the Paper switch are documented in
+[`docs/ui-states.md`](docs/ui-states.md). Edit the bookmark notes in
+`src/config/guide-notes.ts`. Read those files before changing those parts of
+the notebook.
+
 ## Do not skip
 
 - Open a pull request against `main`. Do not merge, and do not push to
@@ -21,3 +27,5 @@ If this file and `AGENTS.md` disagree, follow `AGENTS.md`.
 - The e2e CI job is pinned to `ubuntu-24.04` because of Playwright/Chromium.
 - New or replacement monster drawings must follow the illustration rules
   in `AGENTS.md`.
+- Keep one Paper switch, inside the notebook bookmark. Do not add a second
+  theme control.

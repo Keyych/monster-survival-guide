@@ -176,6 +176,8 @@ body::before {
 .classification-bar {
   font-size: 0.62rem;
   letter-spacing: 0.35em;
+  padding-right: 48px;
+  padding-left: 48px;
   animation: fadeIn 0.8s ease both 0.3s;
 }
 

@@ -55,6 +55,7 @@ src/content/monsters/<slug>.mdx     # entries (published and draft)
 src/content/glossary/<slug>.mdx
 src/content.config.ts               # Zod schemas
 src/config/site.ts                  # URL, social, contact, newsletter, analytics
+src/config/guide-notes.ts           # bookmark “How to get around” copy
 src/assets/illustrations/<slug>.png
 src/styles/field-manual.css         # shared notebook chrome
 src/styles/pages/<slug>.css         # per-entry :root paper/ink tokens
@@ -62,6 +63,9 @@ src/styles/pages/_draft.css         # shared tokens for every draft
 src/pages/[...slug].astro           # published entry route
 src/pages/drafts/                   # draft previews (dev / PUBLISH_DRAFTS builds)
 src/pages/pocket/[slug].astro       # published A5 pocket guides
+src/pages/states.astro              # UI-state specimens (noindex)
+src/pages/offline.astro             # offline navigation fallback (noindex)
+docs/ui-states.md                   # UI states, offline, ads, theme, bookmark
 functions/api/posts/[slug]/comments.ts
 functions/admin/comments.ts         # moderation UI at /admin/comments
 migrations/0001_init.sql
@@ -143,7 +147,7 @@ Glossary terms live in `src/content/glossary/<slug>.mdx`.
 Site-wide settings live in `src/config/site.ts`: `site.url`, name, tagline,
 description, social URLs, `contact.email`, `contact.correctionsEmail`,
 newsletter, analytics token, Turnstile site key, and the “coming soon” card.
-On current `main`, `contact.email` is `hello@monstersurvivalguide.show` and
+On current `main`, `contact.email` is `key.devs.key@gmail.com` and
 `contact.correctionsEmail` is `corrections@monstersurvivalguide.show`.
 Those addresses render on `/about/` and `/terms/`.
 
@@ -241,12 +245,24 @@ Design is one notebook column on a dark walnut surround:
   aged or sooted paper (`the-rake` `#d8d2c4`, `spring-heeled-jack`
   `#d9cdb6`). Drafts share `_draft.css` (`#ece6d6`).
 - Dark classification bars (`--redact`) sit at the top and bottom of the
-  document. `theme-color` is `#1a1610`.
-- There is no site-wide light/dark theme toggle on `main`. PR #9 proposes
-  one; see Open work.
+  document. Initial `theme-color` is `#1a1610`; the Paper switch retints it.
+- Site-wide Paper switch: Light, Dark, Device. It lives inside the notebook
+  bookmark, not in the page chrome. Details: `docs/ui-states.md`.
 - Keep uncaptioned doodles, quiet in-flow contents, and circled rule
   numbers. Do not introduce page-specific wrapper widths.
 - Pocket guides keep A5 print dimensions.
+
+## UI states, bookmark, and theme
+
+Read [`docs/ui-states.md`](docs/ui-states.md) before changing interface
+states, the comments ledger panels, `/states/`, the offline banner or
+service worker, AdSense slot collapse, the notebook bookmark, or the Paper
+switch. Use `UiState` for the seven states: empty, loading, error, success,
+disabled, offline, skeleton.
+
+Edit bookmark copy in `src/config/guide-notes.ts`. The closed tab is named
+`How to get around`. Keep one theme mechanism: `ThemeScript` in `<head>`,
+the Paper switch inside the bookmark, and `localStorage['msg-theme']`.
 
 ## Illustrations
 
@@ -303,6 +319,9 @@ terms are `/terms/` (`src/pages/terms.astro`).
 Open PRs against `main` as of these notes. Do not merge them from an agent
 session. Each PR’s own description is the detailed record.
 
+PR #9 (UI states, theme switch, bookmark) and PR #10 (contact email) have
+merged. Their behaviour is documented above and in `docs/ui-states.md`.
+
 ### PR #6 — site description
 
 https://github.com/Keyych/monster-survival-guide/pull/6  
@@ -316,18 +335,6 @@ https://github.com/Keyych/monster-survival-guide/pull/8
 `admin-login-hardening`: rate-limit wrong passwords on `/admin/comments`,
 expire the session cookie, and stop trusting `X-Forwarded-For` for the
 comment rate limit.
-
-### PR #9 — UI states and theme toggle
-
-https://github.com/Keyych/monster-survival-guide/pull/9  
-`cursor/ui-state-screens-368d`: notebook UI states for comments, search,
-and offline, plus a site-wide Paper switch (Light / Dark / Device).
-
-### PR #10 — contact email
-
-https://github.com/Keyych/monster-survival-guide/pull/10  
-`cursor/terms-contact-email-cc7c`: pending change to `contact.email` in
-`src/config/site.ts`. Review `/terms/` on the preview before merge.
 
 ## Notes from other PRs
 

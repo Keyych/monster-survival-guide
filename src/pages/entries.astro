@@ -2,6 +2,7 @@
 import { getCollection } from 'astro:content';
 import FieldManual from '../layouts/FieldManual.astro';
 import InkIllustration from '../components/InkIllustration.astro';
+import UiState from '../components/UiState.astro';
 import { recordLabels } from '../lib/entry-sections.ts';
 import { upcoming } from '../config/site.ts';
 import { groupBySeason, seasonRoman } from '../lib/seasons.ts';
@@ -172,7 +173,15 @@ const randomSlugs = entries.map((e) => e.id);
     </p>
   </div>
 
-  <p class="filter-empty" data-filter-empty hidden>No entries match this combination of filters.</p>
+  <div data-filter-empty hidden>
+    <UiState
+      kind="empty"
+      kicker="State · Empty"
+      title="No entries match"
+      body="The index contains no file for that combination of search and filters. Broaden the terms, or reset the filters and start again."
+      status="Empty"
+    />
+  </div>
   <h2 class="visually-hidden">All survival entries</h2>
 
   <div class="entry-list" data-entry-list>

@@ -41,7 +41,9 @@ src/
 │   ├── SixRules.astro
 │   ├── SocialRow.astro
 │   ├── StampRow.astro
-│   └── StatRow.astro
+│   ├── StatRow.astro
+│   ├── UiState.astro            # Empty / loading / error / success / disabled / offline / skeleton
+│   └── OfflineBanner.astro      # Banner + service-worker registration
 ├── config/site.ts             # Site name, URL, social, newsletter, contact, analytics
 ├── content/
 │   ├── monsters/              # MDX entries — frontmatter Zod-validated
@@ -69,6 +71,8 @@ src/
 │   ├── seasons/[number].astro # Per-season index
 │   ├── sightings.astro        # Combined world map (every monster, colour-coded)
 │   ├── 404.astro
+│   ├── offline.astro           # Offline fallback (noindex, not in sitemap)
+│   ├── states.astro            # Internal preview of the seven UI states
 │   └── index.astro
 └── styles/
     ├── field-manual.css       # Shared layout + components (≈1000 lines)
@@ -81,10 +85,12 @@ migrations/
 └── 0001_init.sql               # D1 schema for the comments table
 
 public/
-└── robots.txt                  # Sitemap reference for crawlers
+├── robots.txt                  # Sitemap reference for crawlers
+└── sw.js                       # Network-first navigations; /offline/ if a navigation fails
 
 tests/
-└── smoke.spec.ts               # Playwright: crawls sitemap, asserts H1 + meta
+├── smoke.spec.ts               # Playwright: crawls sitemap, asserts H1 + meta
+└── states.spec.ts              # UI states, comments ledger, offline banner
 
 .github/workflows/ci.yml        # check / build / format / e2e / Lighthouse
 .lighthouserc.json              # Lighthouse CI thresholds

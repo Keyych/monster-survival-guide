@@ -1,0 +1,146 @@
+/* ============================================================================
+ * Site-wide light / dark paper.
+ * Dark tokens use html[data-theme] so they beat per-page :root palettes.
+ * A prefers-color-scheme fallback covers visitors with JavaScript off.
+ * ========================================================================== */
+
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin: 0;
+}
+
+.theme-toggle__label {
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.55rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--margin);
+}
+
+.theme-toggle__group {
+  display: flex;
+  gap: 4px;
+}
+
+.theme-toggle__group button {
+  font-family: 'Anonymous Pro', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--faded);
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 6px 9px;
+  cursor: pointer;
+}
+
+.theme-toggle__group button[aria-pressed='true'] {
+  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+}
+
+.theme-toggle__group button:focus-visible {
+  outline: 2px solid var(--warn);
+  outline-offset: 2px;
+}
+
+html[data-theme='dark'] {
+  --paper: #1a1610;
+  --aged: #241e16;
+  --ink: #ece3cf;
+  --faded: #cbbfa3;
+  --margin: #b3a484;
+  --rule: rgba(236, 227, 207, 0.16);
+  --warn: #e07060;
+  --stamp-red: #e07060;
+  --stamp-blue: #8aa4d4;
+  --redact: #0c0a08;
+  --bar-text: #ece3cf;
+  --accent: #d4c4a0;
+  --highlight: #d4c4a0;
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+html[data-theme='dark'] body {
+  background-color: #0c0906;
+}
+
+html[data-theme='dark'] .ad-banner,
+html[data-theme='dark'] .ad-banner ins,
+html[data-theme='dark'] .ad-banner iframe {
+  background: var(--paper);
+  color-scheme: dark;
+}
+
+html[data-theme='dark'] .creature-study img,
+html[data-theme='dark'] .index-study img,
+html[data-theme='dark'] .pocket-heading img,
+html[data-theme='dark'] .rank-study img {
+  filter: invert(1) brightness(1.08);
+}
+
+html[data-theme='dark'] .verdict-badge.verified,
+html[data-theme='dark'] .verdict-badge.firsthand {
+  color: #8fbf86;
+  border-color: #8fbf86;
+  background: rgba(143, 191, 134, 0.12);
+}
+
+html[data-theme='dark'] .verdict-badge.documented,
+html[data-theme='dark'] .verdict-badge.folklore {
+  color: #d4b46a;
+  border-color: #d4b46a;
+  background: rgba(212, 180, 106, 0.12);
+}
+
+html[data-theme='dark'] .verdict-badge.lore,
+html[data-theme='dark'] .verdict-badge.cultural {
+  color: #c5c0b4;
+  border-color: #c5c0b4;
+  background: rgba(197, 192, 180, 0.12);
+}
+
+html[data-theme='dark'] .index-heading em,
+html[data-theme='dark'] em {
+  color: var(--ink);
+}
+
+@media (prefers-color-scheme: dark) {
+  html:not([data-theme]) {
+    --paper: #1a1610;
+    --aged: #241e16;
+    --ink: #ece3cf;
+    --faded: #cbbfa3;
+    --margin: #b3a484;
+    --rule: rgba(236, 227, 207, 0.16);
+    --warn: #e07060;
+    --stamp-red: #e07060;
+    --stamp-blue: #8aa4d4;
+    --redact: #0c0a08;
+    --bar-text: #ece3cf;
+    --accent: #d4c4a0;
+    --highlight: #d4c4a0;
+    color-scheme: dark;
+  }
+
+  html:not([data-theme]) body {
+    background-color: #0c0906;
+  }
+}
+
+@media print {
+  html[data-theme='dark'] .creature-study img,
+  html[data-theme='dark'] .index-study img,
+  html[data-theme='dark'] .pocket-heading img,
+  html[data-theme='dark'] .rank-study img {
+    filter: none;
+  }
+}

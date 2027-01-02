@@ -1,0 +1,38 @@
+---
+import UiState from './UiState.astro';
+---
+
+<div class="offline-banner" data-offline-banner hidden>
+  <div class="offline-banner__panel">
+    <UiState
+      kind="offline"
+      compact
+      kicker="State · Offline"
+      title="No connection"
+      body="This device is offline. Pages already open stay readable. Filing a comment waits until the line returns."
+      status="Offline"
+    />
+  </div>
+</div>
+
+<script>
+  const banner = document.querySelector<HTMLElement>('[data-offline-banner]');
+
+  function syncOfflineBanner() {
+    if (!banner) return;
+    banner.hidden = navigator.onLine;
+    document.documentElement.toggleAttribute('data-offline', !navigator.onLine);
+  }
+
+  syncOfflineBanner();
+  window.addEventListener('online', syncOfflineBanner);
+  window.addEventListener('offline', syncOfflineBanner);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('/sw.js').catch(() => {
+        /* Offline fallback is optional; the banner still works without it. */
+      });
+    });
+  }
+</script>
