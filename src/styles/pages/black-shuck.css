@@ -1,0 +1,14 @@
+/* Theme tokens for /black-shuck. Shared rules live in field-manual.css. */
+:root {
+  --paper: #e4e0d6;
+  --aged: #d2cdc2;
+  --ink: #141210;
+  --faded: #4a443c;
+  --stamp-red: #5a1818;
+  --stamp-blue: #2a3038;
+  --accent: #3a3a42;
+  --redact: #0c0c0e;
+  --margin: #4a463e;
+  --rule: rgba(20, 18, 16, 0.12);
+  --warn: #5a1818;
+}

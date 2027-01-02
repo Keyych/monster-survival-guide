@@ -160,7 +160,10 @@ Those addresses render on `/about/` and `/terms/`.
    Change the MDX import from `_draft.css` to `<slug>.css`.
 3. Keep `src/assets/illustrations/<slug>.png` and
    `illustration.src: /illustrations/<slug>.png`. Follow the illustration
-   rules below.
+   rules below. New monster drawings are supplied by the owner from ChatGPT.
+   Do not generate or source that artwork in an agent session. If the PNG is
+   not in the repo yet, leave the illustration frontmatter in place;
+   `InkIllustration` renders an empty art slot until the file arrives.
 4. Point Six Rules at the published pocket guide:
    `pocketHref="/pocket/<slug>/"`. Drafts use `/drafts/<slug>/pocket/`.
 5. Add the slug to `ALLOWED_SLUGS` in
@@ -234,6 +237,41 @@ earn their place, corrections welcomed. Encounter verdicts are
 `draft`. `recordKind` is `reported`, `folklore`, or `constructed`.
 Wikipedia is not used as a citation of record (see README rejected
 directions).
+
+### Encounter sourcing rule
+
+The owner set this rule on 2027-01-02. Apply it to every new entry.
+
+- Prefer two distinct documented pre-2020 encounters with witnesses: named
+  witnesses, or identifiable first-hand accounts in newspapers, police or
+  court records, ship logs, folklore archives, or archived first-person
+  posts. Give the date, place, and witness as recorded.
+- When those witnessed encounters run out, folklore accounts recorded
+  before 2020 are also allowed, even without named witnesses, as long as
+  they are cited and presented as recorded folklore.
+- First-person accounts posted before 2020 on forums and similar sites are
+  valid sources, including Reddit, 4chan archives, paranormal forums, and
+  sighting databases. Cite each with a link and, where possible, an
+  archived copy. Fiction-origin monsters and creepypasta are not excluded
+  for that origin alone.
+- Every encounter, folklore account, or forum post must have been recorded
+  and published before 2020. Cite sources published before 2020. Prefer
+  primary or contemporaneous sources. Use Wikipedia only to find sources,
+  never as the citation. Prefer sources from the cultures whose traditions
+  are described.
+- Open and verify every source. Never invent names, dates, quotes, details,
+  citations, URLs, posts, or forum accounts. If a detail cannot be
+  verified, leave it out.
+- When a monster is known to have originated as fiction or a hoax, say so
+  in its origins section and present the posts as accounts people shared,
+  not as proven fact. Present witnessed encounters as what witnesses
+  reported, and folklore as recorded folklore. Note significant disputes or
+  explanations. Do not invent sensory details, dialogue, weaknesses, or
+  behaviours. Where the template expects something the record does not
+  support, draw only on documented tradition or say plainly that none is
+  recorded. Base the cold open on a documented encounter, a recorded
+  folklore account, or a cited pre-2020 post. Paraphrase; keep quotes
+  short.
 
 Design is one notebook column on a dark walnut surround:
 
